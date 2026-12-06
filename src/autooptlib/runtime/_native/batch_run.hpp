@@ -170,6 +170,7 @@ inline py::dict BatchCore::run_impl(py::dict c) {
   if(restored){history=restored->history;fits=restored->fits;}
   current=initial?initial:BatchStorage::from_solutions(solutions);current->metrics=storage_metrics;public_rows=current->rows;
   if(history.empty()) {auto best=minimum(current->rows);history.push_back(best);fits.push_back(best?objective_score(best->fit,best->constraint):INFINITY);}
+  archive_observed_best(names,native_archives,minimum(history));
   auto clock=c.contains("clock")?py::reinterpret_borrow<py::object>(c["clock"]):py::object(py::none());
   auto now=[&](){return clock.is_none()?std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count():py::cast<double>(clock());};
   auto public_history=[&](){py::list h;for(auto &row:history)h.append(row?row->materialize(solution_type):py::none());return h;};

@@ -44,8 +44,10 @@ class PopulationExecution:
         from ..components import component_parent_arity
         from ..utils.design._helpers import ensure_rng, get_flex
         from ..utils.solve import (
+            _archive_observed_best,
             _resize_parent_indices,
             _same_optional_array,
+            _stream_evaluate_changed,
         )
 
         rng = ensure_rng(setting)
@@ -118,7 +120,10 @@ class PopulationExecution:
                     decisions, force = decisions[:count], force[:count]
                 # Evaluation is a real boundary. Its scalar callback policy,
                 # repair, clones, owning inputs and FE cutoff remain centralized.
-                evaluated, consumed, newly_evaluated = self.engine.changed(
+                evaluate_changed = (_stream_evaluate_changed
+                                    if getattr(setting, "_NativeBatchReference", False)
+                                    else self.engine.changed)
+                evaluated, consumed, newly_evaluated = evaluate_changed(
                     decisions, selected.to_solutions(), problem, data, remaining - used, force,
                     aligned_sources=True)
                 used += consumed
@@ -141,6 +146,8 @@ class PopulationExecution:
             outputs.append((owner, pool))
         if interrupted:
             best_rows = [min([*observed, *list(solutions)], key=solution_key)] if observed else []
+            if best_rows:
+                _archive_observed_best(best_rows[0], archive_names, archives, batch=True)
             return parent.to_solutions(), auxiliary, used, archives, best_rows, target
 
         # Restore route order before applying terminal update groups. Each sink
@@ -181,6 +188,8 @@ class PopulationExecution:
                 current = current.take(np.argsort(current.F)[:len(parent)])
         self.current = current
         for i, name in enumerate(archive_names):
+            if name == 'archive_best':
+                continue
             archive = archives[i]
             if name != 'archive_statistic' and archive is not None and not isinstance(archive, PopulationBatch):
                 archive = PopulationBatch.from_solutions(archive, dimension=current.X.shape[1], dtype=current.X.dtype) if len(archive) else None
@@ -189,4 +198,5 @@ class PopulationExecution:
             archives[i] = result.statistics if name == 'archive_statistic' else result.population
         public = current.to_solutions()
         best = min([*observed, *list(public)], key=solution_key)
+        _archive_observed_best(best, archive_names, archives, batch=True)
         return public, auxiliary, used, archives, [best], target

@@ -323,12 +323,15 @@ struct Component {
         py::array_t<int64_t> index(1);index.mutable_data()[0]=py::cast<int64_t>(py::reinterpret_steal<py::object>(raw));
         return state_result(index,py::none());
       }
-      auto f=source_fitness();
+      py::list candidates;
+      if(!call.problem.is_none())for(auto item:records(call.problem))candidates.append(item);
+      for(auto item:records(source))candidates.append(item);
+      py::list result;
+      if(candidates.empty())return state_result(result,py::none());
+      auto f=fitness_values(candidates).selection_scores();
       auto raw=PyArray_ArgMin(reinterpret_cast<PyArrayObject *>(f.ptr()),AOL_RAVEL_AXIS,nullptr);
       if(!raw)throw py::error_already_set();auto best=py::cast<int64_t>(py::reinterpret_steal<py::object>(raw));
-      auto previous=call.problem;py::list result;
-      if(!previous.is_none())for(auto item:records(previous))result.append(item);
-      result.append(records(source)[best]);return state_result(result,py::none());
+      result.append(candidates[best]);return state_result(result,py::none());
     }
     bool problem_rng=metadata.problem_rng,random_required=metadata.random_required;
     Random unused_rng(nullptr);std::optional<RandomBoundary> boundary;
@@ -425,7 +428,7 @@ struct Component {
     auto decision_source=call.population&&call.indexed_inputs?py::object(py::none()):call.population?py::object(call.population->dense()):batch?field(source,"_batch_X"):source;
     bool point_integer=(metadata.point_normal||metadata.point_fastga) &&
         (call.population&&call.indexed_inputs?call.population->integer():PyArray_CheckExact(decision_source.ptr())?py::cast<py::array>(decision_source).dtype().is(py::dtype::of<int64_t>()):(records(source).size()!=0&&py::cast<py::array>(field(records(source)[0],"dec")).dtype().is(py::dtype::of<int64_t>())));
-    bool discrete=point_integer||metadata.bit_normal||metadata.bit_fastga||metadata.reset||metadata.op==Operation::search_swap||metadata.op==Operation::search_swap_multi||metadata.op==Operation::search_scramble||metadata.op==Operation::search_insert||metadata.op==Operation::reinit_discrete||metadata.op==Operation::reinit_permutation||metadata.order;
+    bool discrete=point_integer||metadata.bit_normal||metadata.bit_fastga||metadata.reset||metadata.op==Operation::search_coordinate_enumerate||metadata.op==Operation::search_swap||metadata.op==Operation::search_swap_multi||metadata.op==Operation::search_scramble||metadata.op==Operation::search_insert||metadata.op==Operation::reinit_discrete||metadata.op==Operation::reinit_permutation||metadata.order;
     auto execute_numerical=[&](const auto &input)->NativeResult {
     auto d=input.shape(1);
     auto native_context=state.population("_population_context");
@@ -558,6 +561,28 @@ struct Component {
     }
     if(discrete) {
       auto ib=py::array_t<int64_t,py::array::c_style|py::array::forcecast>::ensure(bound);
+      if(metadata.op==Operation::search_coordinate_enumerate)
+        return state_result(coordinate_enumerate(input,ib,state),state);
+      if(metadata.op==Operation::search_reset_adaptive) {
+        const auto parameters=para.empty()?std::vector<double>{1.,10.,4.}:para;
+        if(parameters.size()!=3)throw py::value_error("Adaptive resetting requires three parameters");
+        if(!state.contains("reset_generation")||state.number<int64_t>("reset_generation")!=generation) {
+          const auto values=native_context?native_context->fitness_values():has_context?fitness_values(context):source_values();
+          if(values.values.size()==0)throw py::value_error("Adaptive resetting requires an evaluated population");
+          auto best=values.key(0);
+          for(py::ssize_t row=1;row<values.values.size();++row)best=std::min(best,values.key(row));
+          const bool improved=!state.contains("reset_best")||
+              best<std::make_pair(state.number<bool>("reset_infeasible"),state.number<double>("reset_best"));
+          if(improved){state.set("reset_infeasible",best.first);state.set("reset_best",best.second);}
+          const int64_t stale=improved?0:state.number<int64_t>("reset_stale")+1;
+          const bool pulse=stale>=parameters[1];
+          state.set("reset_stale",pulse?int64_t(0):stale);
+          state.set("reset_pulse",pulse);
+          state.set("reset_generation",generation);
+        }
+        const double count=parameters[state.number<bool>("reset_pulse")?2:0];
+        return state_result(discrete_variation("search_reset_n",input,ib,{count},rng),state);
+      }
       return auxiliary_result(discrete_variation(name,input,ib,para,rng));
     }
     if(algorithm&&metadata.op==Operation::search_mu_polynomial)para={1.,30.};

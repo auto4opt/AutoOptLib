@@ -1,6 +1,6 @@
 # AutoOptLib
 
-**Version 3.1.0** · Python · Apache License 2.0
+**Version 3.2.0** · Python · Apache License 2.0
 
 AutoOptLib designs metaheuristic optimization algorithms for user-defined problems.
 It represents algorithms as executable graphs, searches their structures, operator
@@ -9,7 +9,7 @@ Python or native C++ execution engine.
 
 - **Graph programming model:** construct algorithms with `Operator`, `Stage`,
   `Pathway` and `AlgorithmGraph`, or specify an admissible `DesignSpace`.
-- **87 reusable operators:** selection, crossover, search, replacement, archives
+- **89 reusable operators:** selection, crossover, search, replacement, archives
   and state updates for continuous, discrete and permutation optimization.
 - **Native CPU execution:** shared compiled operators, batch computation, SIMD
   where supported, and memory reuse. A Python backend remains available.
@@ -23,7 +23,7 @@ control-flow graph. See the [programming model](docs/graph-programming-model.md)
 Python 3.9 or later is required. Install this release directly from GitHub:
 
 ```sh
-python -m pip install "git+https://github.com/auto4opt/AutoOptLib.git@v3.1.0"
+python -m pip install "git+https://github.com/auto4opt/AutoOptLib.git@v3.2.0"
 ```
 
 Or clone the repository and install locally:
@@ -39,9 +39,20 @@ compiler. On Linux/macOS, use `AUTOOPTLIB_BUILD_NATIVE=0 python -m pip install .
 to install only the Python backend. Explicit native execution requires a
 successful native build. See [CPU execution](docs/cpu-execution.md).
 
-Optional dependencies: `.[cpu]` for Numba objective kernels, `.[applications]`
-for MATLAB application-data import, and `.[benchmarks]` for the optional IOH
-problem adapter. No external benchmark implementation is bundled.
+Optional dependencies include `.[cpu]` for Numba objective compilation and
+`.[benchmarks]` for the BBOB and PBO adapters. Objective functions are supplied
+by [IOHexperimenter](https://github.com/IOHprofiler/IOHexperimenter).
+
+Run a small design-and-solve example for either suite:
+
+```sh
+python -m pip install '.[benchmarks]'
+python examples/design_and_solve.py --suite bbob --function 1 --output outputs/bbob
+python examples/design_and_solve.py --suite pbo --function 1 --output outputs/pbo
+```
+
+The adapters accept BBOB function IDs 1–24 and PBO function IDs 1–23. Use
+`IOHInstance` to select a dimension, instance ID, repeat or evaluation budget.
 
 ## Local MCP
 
@@ -50,7 +61,7 @@ algorithms on your computer. It requires Python 3.10 or later. From a fresh
 GitHub checkout, run these commands on macOS or Linux:
 
 ```sh
-git clone --branch v3.1.0 https://github.com/auto4opt/AutoOptLib.git
+git clone --branch v3.2.0 https://github.com/auto4opt/AutoOptLib.git
 cd AutoOptLib
 python3 -m venv .venv-mcp
 AUTOOPTLIB_BUILD_NATIVE=0 .venv-mcp/bin/python -m pip install '.[mcp]'
@@ -145,14 +156,13 @@ backend. Python/event and native/batch trajectories need not be identical.
 | `src/autooptlib/` | Public API, graph model, design and solve engines |
 | `src/autooptlib/components/` | Reusable operator library and extension contracts |
 | `src/autooptlib/runtime/` | Python runtime and optional native C++ source |
-| `src/autooptlib/problems/` | Custom-problem interfaces and optional problem adapters |
+| `src/autooptlib/problems/` | Custom-problem interfaces and BBOB/PBO adapters |
 | `examples/` | Small runnable usage examples |
 | `tests/` | Software regression tests |
 | `docs/` | User documentation |
 
-The repository and distribution packages contain software source only: no paper
-manuscripts, experiment campaigns, result archives, competitor implementations,
-or comparison configurations.
+This release contains the AutoOptLib library and its BBOB/PBO integration,
+with software documentation, examples, and regression tests.
 
 ## Documentation and development
 
@@ -161,7 +171,6 @@ or comparison configurations.
 - [Operator catalogue](docs/component-catalogue.md)
 - [Custom problems](docs/custom-problems.md)
 - [CPU execution](docs/cpu-execution.md)
-- [Application adapters](docs/applications.md)
 
 ```sh
 python -m pip install -e '.[test]'
@@ -171,8 +180,7 @@ python -m pytest
 Version 3 uses a single `autooptlib` namespace. Import problem helpers from
 `autooptlib` or `autooptlib.problems`; the former top-level `problems`, `methods`
 and `comparisons` packages are no longer installed. Use `Algorithm`, `AlgFile`
-or a built-in `AlgName` to solve, and Search to design. Experimental comparison
-entry points and bundled CEC data are not part of this release.
+or a built-in `AlgName` to solve, and Search to design.
 
 Licensed under [Apache License 2.0](LICENSE). The native source retains the
 [NumPy license notice](src/autooptlib/runtime/_native/NUMPY_LICENSE.txt) required

@@ -1,7 +1,7 @@
 # Component catalogue
 
 The registry is the authority for component names. This catalogue lists the
-87 built-in components. `list_components()` also includes registered extensions;
+89 built-in components. `list_components()` also includes registered extensions;
 `describe_component(name)` exposes category, parent arity and native/batch support.
 `get_component_contract(name, problem_record)` additionally supplies parameter
 validity, data-flow kinds, fitness dependencies, state fields and backend rules.
@@ -11,15 +11,15 @@ All catalogue entries have a version-1 machine-readable contract.
 
 | Family | Count | Role |
 | --- | ---: | --- |
-| choose | 11 | Selection indices |
+| selection | 11 | Selection indices |
 | cross | 14 | Paired-parent crossover |
-| search | 39 | Variation or search |
+| search | 41 | Variation or search |
 | reinit | 3 | Reinitialization |
 | update | 13 | Replacement |
 | archive | 4 | Archive or statistics |
 | para | 3 | Algorithm state update |
 
-All 87 built-ins have native batch entries. The current problem-specific Search
+All 89 built-ins have native batch entries. The current problem-specific Search
 catalogue is a subset; native execution requires the optional extension.
 State/archives and selectors do not all return decision matrices. See the
 [programming model](graph-programming-model.md) and
@@ -33,17 +33,17 @@ State/archives and selectors do not all return decision matrices. See the
 | `archive_diversity` | archive | 1 |
 | `archive_statistic` | archive | 1 |
 | `archive_tabu` | archive | 1 |
-| `choose_brainstorm` | choose | 1 |
-| `choose_elite_fraction` | choose | 1 |
-| `choose_fastga_proportional` | choose | 1 |
-| `choose_fastga_stochastic_tournament` | choose | 1 |
-| `choose_ica` | choose | 1 |
-| `choose_nich` | choose | 1 |
-| `choose_random` | choose | 1 |
-| `choose_roulette_wheel` | choose | 1 |
-| `choose_stochastic_tournament` | choose | 1 |
-| `choose_tournament` | choose | 1 |
-| `choose_traverse` | choose | 1 |
+| `choose_brainstorm` | selection | 1 |
+| `choose_elite_fraction` | selection | 1 |
+| `choose_fastga_proportional` | selection | 1 |
+| `choose_fastga_stochastic_tournament` | selection | 1 |
+| `choose_ica` | selection | 1 |
+| `choose_nich` | selection | 1 |
+| `choose_random` | selection | 1 |
+| `choose_roulette_wheel` | selection | 1 |
+| `choose_stochastic_tournament` | selection | 1 |
+| `choose_tournament` | selection | 1 |
+| `choose_traverse` | selection | 1 |
 | `cross_arithmetic` | search | 2 |
 | `cross_fastga_five` | search | 2 |
 | `cross_fastga_one` | search | 2 |
@@ -74,6 +74,7 @@ State/archives and selectors do not all return decision matrices. See the
 | `search_bit_three` | search | 1 |
 | `search_bit_uniform` | search | 1 |
 | `search_cma` | search | 1 |
+| `search_coordinate_enumerate` | search | 1 |
 | `search_de_current` | search | 1 |
 | `search_de_current_best` | search | 1 |
 | `search_de_current_to_pbest` | search | 1 |
@@ -96,6 +97,7 @@ State/archives and selectors do not all return decision matrices. See the
 | `search_mu_polynomial` | search | 1 |
 | `search_mu_uniform` | search | 1 |
 | `search_pso` | search | 1 |
+| `search_reset_adaptive` | search | 1 |
 | `search_reset_creep` | search | 1 |
 | `search_reset_n` | search | 1 |
 | `search_reset_one` | search | 1 |

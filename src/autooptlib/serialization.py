@@ -80,7 +80,7 @@ def _array_or_none(value: Any) -> np.ndarray | None:
 def _require_component(name: str, category: str) -> None:
     get_component(name)
     actual = component_category(name)
-    if actual != category:
+    if actual != ("selection" if category == "choose" else category):
         raise ValueError(
             f"Component {name!r} belongs to category {actual!r}, not {category!r}."
         )

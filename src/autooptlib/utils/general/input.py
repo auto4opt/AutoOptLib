@@ -59,6 +59,7 @@ _COMMON_DEFAULTS = {
     "EvalWorkers": 1,
     "EvalBackend": "auto",
     "StreamBackend": "python",
+    "_NativeBatchReference": False,
     "ComponentBackend": "python",
     "EvalCommonRandomSeed": None,
     "EvalCoordinateSeeds": None,
@@ -117,7 +118,7 @@ _PARAM_KEYS = (
     _COMMON_DEFAULTS.keys()
     | _DESIGN_DEFAULTS.keys()
     | _SOLVE_DEFAULTS.keys()
-    | {"DesignFEs"}
+    | {"DesignFEs", "InitialPopulations"}
 )
 _DATA_KEYS = {"Mode", "Problem", "InstanceTrain", "InstanceTest", "InstanceSolve"}
 _PUBLIC_KEYS = _DATA_KEYS | _PARAM_KEYS | {"OutputDir"}
@@ -245,6 +246,14 @@ def input_handler(arguments: Iterable[Any], setting: Any, mode: str):
         for key, value in defaults.items():
             if not hasattr(set_ns, key):
                 setattr(set_ns, key, deepcopy(value))
+        if set_ns.Mode == "design":
+            # Best-solution archiving is fixed across candidate algorithms,
+            # rather than a choice made by structure search. Keep additional
+            # archive policies, and leave saved algorithms in solve mode alone.
+            archives = list(set_ns.Archive or ())
+            set_ns.Archive = ["archive_best"] + [
+                name for name in archives if name != "archive_best"
+            ]
         return set_ns
 
     if mode == "check":
@@ -492,9 +501,7 @@ def _check_setting(setting: SimpleNamespace) -> None:
             )
     designer = str(getattr(setting, "Designer", "search")).lower()
     if designer != "search":
-        raise ValueError(
-            "Designer must be 'search'."
-        )
+        raise ValueError("Designer must be 'search'.")
     setting.Designer = designer
     if mode == "design":
         structure_rate = getattr(setting, "StructureMutationRate", 0.30)

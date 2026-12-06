@@ -3,6 +3,42 @@
 #include <string_view>
 namespace native_components {
 
+template<class Input>
+py::array_t<int64_t> coordinate_enumerate(const Input &input,
+    const py::array_t<int64_t,py::array::c_style> &bounds, NativeState &state) {
+  const auto n=input.shape(0), d=input.shape(1);
+  py::array_t<int64_t> rows({n,d});
+  const auto lower=bounds.data(), upper=lower+d;
+  std::vector<py::ssize_t> mutable_columns;
+  for(py::ssize_t j=0;j<d;++j)if(lower[j]<upper[j])mutable_columns.push_back(j);
+  if(mutable_columns.empty()){copy_input<int64_t>(input,rows.mutable_data());return rows;}
+  int64_t position=state.contains("enum_position")?state.number<int64_t>("enum_position"):0;
+  py::object anchor=state.object("enum_anchor");
+  int64_t value=anchor.is_none()?0:state.number<int64_t>("enum_value");
+  for(py::ssize_t i=0;i<n;++i) {
+    const auto j=mutable_columns.at(position);
+    if(anchor.is_none()) {
+      py::array_t<int64_t> saved(d);
+      std::copy_n(input_row<int64_t>(input,i),d,saved.mutable_data());
+      anchor=std::move(saved);
+      value=lower[j];
+    }
+    const auto parent=py::cast<py::array_t<int64_t>>(anchor).data();
+    if(value==parent[j])++value;
+    auto row=rows.mutable_data()+i*d;
+    std::copy_n(parent,d,row);
+    row[j]=value;
+    if(value==upper[j]||(value==upper[j]-1&&parent[j]==upper[j])) {
+      position=(position+1)%mutable_columns.size();
+      anchor=py::none();
+    } else ++value;
+  }
+  state.set("enum_position",position);
+  state.set("enum_anchor",anchor);
+  if(anchor.is_none())state.set("enum_value",py::none());else state.set("enum_value",value);
+  return rows;
+}
+
 inline void flip_bits(int64_t *row, const std::vector<int64_t> &positions) {
   for (auto column : positions) row[column] ^= 1;
 }

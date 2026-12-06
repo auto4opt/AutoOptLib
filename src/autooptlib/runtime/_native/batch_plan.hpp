@@ -33,6 +33,8 @@ inline InputCapability input_capability(const std::string &name) {
   else if(name=="search_pso"){c.family="pso";c.population_context=true;c.stateful=true;}
   else if(name.rfind("search_mu_",0)==0){c.family="continuous";c.stateful=name=="search_mu_gaussian"||name=="search_mu_cauchy";}
   else if(name.find("_bit_")!=std::string::npos)c.family="bit";
+  else if(name=="search_coordinate_enumerate"){c.family="discrete";c.stateful=true;}
+  else if(name=="search_reset_adaptive"){c.family="discrete";c.population_context=true;c.stateful=true;}
   else if(name.rfind("search_reset_",0)==0)c.family="discrete";
   else if(name=="search_swap"||name=="search_swap_multi"||name=="search_insert"||name=="search_scramble"||name=="reinit_permutation")c.family="permutation";
   else if(name=="reinit_continuous")c.family="continuous";

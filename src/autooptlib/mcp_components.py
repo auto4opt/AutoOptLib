@@ -172,7 +172,7 @@ class ComponentSession:
                 data,
                 "execute",
             )
-            if contract.category == "choose":
+            if contract.category == "selection":
                 result["indices"] = np.asarray(value).tolist()
             elif contract.category == "update":
                 result.update(_population_result(value))

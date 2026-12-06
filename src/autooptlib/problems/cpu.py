@@ -1,4 +1,4 @@
-"""Explicit, initialization-bound CPU objective adapters; no scheduler or online selector."""
+"""Initialization-bound CPU objective adapters."""
 from __future__ import annotations
 
 from copy import deepcopy
@@ -8,6 +8,7 @@ from typing import Any, Callable
 import ctypes
 import hashlib
 from pathlib import Path
+from types import FunctionType
 
 import numpy as np
 
@@ -22,9 +23,9 @@ def _compiled_kernel(function):
 
 
 @lru_cache(maxsize=64)
-def _jitable_scalar(function):
+def _jitable_scalar(function, inline="always"):
     from numba.extending import register_jitable
-    return register_jitable(inline="always")(function)
+    return register_jitable(inline=inline)(function)
 
 
 @dataclass(frozen=True)
@@ -313,9 +314,32 @@ def _normalize_unconstrained(y, _c):
     return [_normalize_evaluator_output((value, 0.0, None), []) for value in y]
 
 
+def _try_compile_scalar(objective, data, helpers, problem):
+    if not isinstance(objective, FunctionType):
+        return None
+    try:
+        from numba.core.errors import NumbaError
+    except ImportError:
+        return None
+    for helper in helpers:
+        _jitable_scalar(helper, inline="never")
+    spec = CPUObjective.from_scalar(
+        objective, independent=True, prepare=_borrow_immutable,
+    )
+    source = spec.bind(data, problem.dimension, problem.bound.dtype)
+    try:
+        # Compile for this instance's actual types without evaluating a decision.
+        source.fresh().release()
+    except (NumbaError, TypeError, ValueError, AttributeError) as error:
+        problem._autoopt_cpu_compile_error = str(error)
+        return None
+    return source
+
+
 def bind_runtime(problem, setting):
     source = getattr(problem, "_autoopt_cpu_objective", None)
-    if source is None:
+    automatic = getattr(problem, "_autoopt_cpu_compile", None)
+    if source is None and automatic is None:
         return
     current = problem.evaluate
     if (not isinstance(getattr(current, "__self__", None), _CPUObjective)
@@ -328,6 +352,17 @@ def bind_runtime(problem, setting):
                and problem._autoopt_eval_retries == 0
                and problem._autoopt_eval_failure == "raise"
                and problem.type[2] == "certain")
+    if automatic is not None:
+        enabled = (enabled
+                   and str(getattr(setting, "ComponentBackend", "python")).lower() == "native"
+                   and str(getattr(setting, "StreamBackend", None) or "batch").lower() == "batch"
+                   and not getattr(setting, "_NativeBatchReference", False))
+        if enabled:
+            if not hasattr(problem, "_autoopt_cpu_compile_result"):
+                objective, data, helpers = automatic
+                problem._autoopt_cpu_compile_result = _try_compile_scalar(objective, data, helpers, problem)
+            source = problem._autoopt_cpu_compile_result
+        enabled = enabled and source is not None
     if enabled:
         bound = source.fresh()
         from autooptlib.utils import solve

@@ -65,6 +65,8 @@ _COMPONENT_MODULES = {
     "reinit_permutation": "reinit_permutation",
     "search_reset_one": "search_reset_one",
     "search_reset_n": "search_reset_n",
+    "search_coordinate_enumerate": "search_coordinate_enumerate",
+    "search_reset_adaptive": "search_reset_adaptive",
     "search_reset_rand": "search_reset_rand",
     "search_reset_creep": "search_reset_creep",
     "search_bit_uniform": "search_bit_uniform",
@@ -104,14 +106,14 @@ _native_execution = ContextVar("autoopt_native_components", default=False)
 _custom_components: Dict[str, Callable] = {}
 _custom_component_specs: Dict[str, tuple[str, frozenset[str]]] = {}
 
-_VALID_CATEGORIES = {"choose", "search", "update"}
+_VALID_CATEGORIES = {"selection", "search", "update"}
 _VALID_PROBLEM_TYPES = {"continuous", "discrete", "permutation"}
 
 
 def _infer_category(name: str) -> str | None:
     prefix = name.split("_", 1)[0]
-    if prefix == "choose":
-        return "choose"
+    if prefix in {"selection", "choose"}:
+        return "selection"
     if prefix in {"search", "cross", "reinit"}:
         return "search"
     if prefix == "update":
@@ -131,7 +133,7 @@ def register_component(
 
     The callable must follow the same mode-based protocol as built-in
     components.  Registration is explicit so extensions do not need to edit
-    AutoOptLib's internal component map.  ``category`` may be ``choose``,
+    AutoOptLib's internal component map.  ``category`` may be ``selection``,
     ``search``, or ``update`` and is inferred from conventional component
     names.  Compatible registered components are included by :func:`space`.
     """
@@ -139,10 +141,10 @@ def register_component(
         raise ValueError("Component names must be valid Python identifiers.")
     if not callable(component):
         raise TypeError("component must be callable")
-    resolved_category = category or _infer_category(name)
+    resolved_category = ("selection" if category == "choose" else category) or _infer_category(name)
     if resolved_category not in _VALID_CATEGORIES:
         raise ValueError(
-            "category must be 'choose', 'search', or 'update'; it cannot be "
+            "category must be 'selection', 'search', or 'update'; it cannot be "
             f"inferred from {name!r}"
         )
     resolved_types = frozenset(str(value).lower() for value in problem_types)
@@ -173,17 +175,29 @@ def compatible_custom_components(category: str, problem_type: str) -> tuple[str,
             registered_category,
             problem_types,
         ) in _custom_component_specs.items()
-        if registered_category == category and problem_type in problem_types
+        if registered_category == ("selection" if category == "choose" else category) and problem_type in problem_types
     )
+
+
+def has_batch_search_callback(name: str) -> bool:
+    from .extensions import _TypedComponent
+
+    component = _custom_components.get(name)
+    return isinstance(component, _TypedComponent) and component.population_batch
 
 
 def get_component(name: str, *, native: bool | None = None, batch: bool = False) -> Callable:
     if batch:
-        if name not in _COMPONENT_MODULES or name in _custom_components:
+        if name in _batch_cache:
+            return _batch_cache[name]
+        if has_batch_search_callback(name):
+            implementation = _custom_components[name]
+        elif name in _COMPONENT_MODULES and name not in _custom_components:
+            implementation = get_component(name, native=True)
+        else:
             raise ValueError(f"Population batch library does not contain {name!r}")
-        if name not in _batch_cache:
-            from ..runtime.population import BatchComponent
-            _batch_cache[name] = BatchComponent(name, get_component(name, native=True))
+        from ..runtime.population import BatchComponent
+        _batch_cache[name] = BatchComponent(name, implementation)
         return _batch_cache[name]
     use_native = _native_execution.get() if native is None else native
     if use_native:

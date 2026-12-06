@@ -160,13 +160,15 @@ class BatchComponent:
                 combined = population if archive is None else PopulationBatch.concatenate([population, archive])
                 raw, _ = self.native(combined, None, problem, None, generation, 1, data, 'execute')
                 return BatchResult(combined.take(raw), state, indices=raw)
+            if name == 'archive_best':
+                combined = population if archive is None else PopulationBatch.concatenate([archive, population])
+                raw, _ = self.native(combined, None, None, None, generation, 1, data, 'execute')
+                return BatchResult(combined.take(raw), state, indices=raw)
             raw, _ = self.native(population, archive, None, None, generation, 1, data, 'execute')
             if name == 'archive_statistic':
                 return BatchResult(population, state, statistics=raw)
             if name == 'archive_tabu':
                 return BatchResult(population, state)
-            best = population.take(raw)
-            return BatchResult(best if archive is None else PopulationBatch.concatenate([archive, best]), state, indices=raw)
         if count is not None:
             state['_selection_count'] = int(count)
         if context is not None:

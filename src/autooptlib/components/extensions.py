@@ -33,7 +33,7 @@ class ComponentRequest:
     def decisions(self):
         from ._utils import decision_matrix
 
-        return decision_matrix(self.source)
+        return self.source.X if hasattr(self.source, "X") else decision_matrix(self.source)
 
 
 @dataclass(frozen=True)
@@ -47,6 +47,7 @@ class _TypedComponent:
     function: Callable
     contract: ComponentContract
     search_bounds: tuple
+    population_batch: bool = False
 
     def __call__(self, *args):
         mode = args[-1]
@@ -74,12 +75,14 @@ class _TypedComponent:
             parameters, np.asarray(problem.bound).shape[1]
         )
         if self.contract.needs_fitness:
-            if not all(getattr(row, "fit", None) is not None for row in source):
+            if hasattr(source, "require_evaluated"):
+                source.require_evaluated()
+            elif not all(getattr(row, "fit", None) is not None for row in source):
                 raise ValueError(f"{self.contract.name} requires evaluated source rows")
         if self.contract.input_kind == "decisions":
             from ._utils import decision_matrix
 
-            source = decision_matrix(source)
+            source = source.X if hasattr(source, "X") else decision_matrix(source)
         if parameters is None and self.contract.parameters:
             defaults = tuple(p.default for p in self.contract.parameters)
             if any(v is None for v in defaults):
@@ -109,7 +112,7 @@ class _TypedComponent:
             )
         if result.state.get("rng") is not authoritative_rng:
             raise ValueError(f"{self.contract.name} must retain the authoritative rng")
-        if self.contract.category == "choose":
+        if self.contract.category == "selection":
             indices = np.asarray(result.value)
             if (
                 indices.ndim != 1
@@ -155,18 +158,21 @@ def register_operator(
     contract: ComponentContract,
     search_bounds=(),
     replace_existing=False,
+    population_batch=False,
 ):
-    """Register a typed extension for real Python solve/search/worker execution."""
+    """Register a typed Python operator with an optional population-batch input."""
     from . import register_component
 
     if not callable(function) or contract.name != name:
         raise ValueError("Extension name/function must match its contract")
     if contract.backends != ("python",):
         raise ValueError("Python extensions must declare only the python backend")
-    if contract.category not in {"choose", "search", "update"}:
-        raise ValueError("Typed extensions currently execute as choose/search/update")
+    if contract.category not in {"selection", "search", "update"}:
+        raise ValueError("Typed extensions currently execute as selection/search/update")
     if contract.parent_arity != (2 if name.startswith("cross_") else 1):
         raise ValueError("Two-parent operators must use the cross_ naming family")
+    if population_batch and (contract.category != "search" or contract.parent_arity != 1):
+        raise ValueError("Python batch callbacks must be single-parent search operators")
     bounds = tuple(tuple(float(v) for v in row) for row in search_bounds)
     if len(bounds) != len(contract.parameters) or any(len(row) != 2 for row in bounds):
         raise ValueError("One search interval is required per declared parameter")
@@ -182,7 +188,7 @@ def register_operator(
         require_parameters=bool(contract.parameters)
         and any(p.default is None for p in contract.parameters),
     )
-    adapter = _TypedComponent(function, contract, bounds)
+    adapter = _TypedComponent(function, contract, bounds, population_batch)
     register_component(
         name,
         adapter,

@@ -17,7 +17,7 @@ def prepare(args, kind):
         )
     parent = decision_matrix(args[0])
     n, d = parent.shape
-    if kind == "two" and d < 2:
+    if kind == "two" and d == 0:
         raise ValueError("Two-point crossover requires D >= 2")
     return rng, parent, n, d, parent[: (n + 1) // 2], parent[n // 2 :], probability
 
@@ -27,6 +27,8 @@ def draw_one(rng, first, d, probability):
 
 
 def draw_two(rng, first, d, probability):
+    if d == 1:
+        return np.empty((first.shape[0], 0), dtype=int)
     return np.vstack(
         [
             np.sort(rng_method(rng, "choice")(d, size=2, replace=False))
@@ -50,6 +52,8 @@ def splice_one(first, second, cuts):
 def splice_two(first, second, cuts):
     off1, off2 = first.copy(), second.copy()
     for i in range(first.shape[0]):
+        if cuts.shape[1] == 0:
+            break
         a, b = cuts[i]
         off1[i, a : b + 1] = second[i, a : b + 1]
         off2[i, a : b + 1] = first[i, a : b + 1]

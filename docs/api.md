@@ -26,6 +26,7 @@ case-insensitive and underscore-insensitive; unknown options are rejected.
 | `AlgFile` | Saved algorithm JSON to execute |
 | `AlgName` | Built-in convenience algorithm preset |
 | `ProbN` | Population size when not specified by the algorithm |
+| `InitialPopulations` | Optional per-instance initial population provider |
 | `ProbFE` | Objective-evaluation limit per algorithm run, including initialization |
 | `AlgN` | Number of final algorithms retained |
 | `AlgFE` | Candidate-proposal limit, excluding initialization and held-out evaluation |
@@ -38,12 +39,13 @@ case-insensitive and underscore-insensitive; unknown options are rejected.
 | `EvalWorkers` | Evaluation worker count, default 1 |
 | `CheckpointDir`, `Resume` | Save and resume compatible design/solve checkpoints |
 
-The design method is Search (`Designer="search"`). Random-design comparison
-entry points are not part of the public library. Operator choice, combination,
-structure and parameter search remain in the Search engine.
+Search (`Designer="search"`) designs operator choices, graph structure and
+parameters. Design runs retain the best candidate solution observed with
+`archive_best`.
 
 The graph model provides `Operator`, `Stage`, `Pathway`, `AlgorithmGraph`,
-`NodeSpace` and `DesignSpace`. See the
+`NodeSpace` and `DesignSpace`. `Stage` and `DesignSpace` accept `selection`;
+existing Python code may continue to use `choose`. See the
 [programming model](graph-programming-model.md) for the supported grammar.
 
 ## Discovery and extensions

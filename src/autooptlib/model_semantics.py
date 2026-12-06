@@ -72,6 +72,7 @@ def validate_design(
     stream_backend=None,
     require_installed=False,
 ):
+    from .components import has_batch_search_callback
     from .components.contracts import get_component_contract
     from .utils.design._population import configuration_is_valid
     from .utils.design._stream_graph import validate_phenotype
@@ -141,7 +142,9 @@ def validate_design(
             try:
                 contract = get_component_contract(name, record)
                 contract.validate_parameters(values, dimension)
-                if backend not in contract.backends:
+                if backend not in contract.backends and not (
+                    stream_backend == "batch" and has_batch_search_callback(name)
+                ):
                     raise ValueError(f"{name} has no {backend} implementation")
                 if domain is not None:
                     if domain not in contract.problem_types:
@@ -160,6 +163,8 @@ def validate_design(
                                 "points",
                                 "selected_positions",
                                 "reset_count",
+                                "normal_reset_count",
+                                "pulse_reset_count",
                             }:
                                 maximum = (
                                     dimension - 1

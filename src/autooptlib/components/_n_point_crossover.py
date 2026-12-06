@@ -21,10 +21,13 @@ def execute_n_point_crossover(args: tuple[Any, ...], points: int):
         if matrix.ndim != 2:
             raise ValueError("N-point crossover requires a two-dimensional population.")
         count, dimension = matrix.shape
-        if dimension <= points:
-            raise ValueError(f"{points}-point crossover requires dimension > {points}.")
+        if not dimension:
+            raise ValueError("N-point crossover requires a nonempty decision vector.")
+        points = min(points, dimension - 1)
         first = matrix[: (count + 1) // 2]
         second = matrix[count // 2 :]
+        if points == 0:
+            return np.vstack([first, second])[:count], auxiliary
         pair_count = first.shape[0]
         child_first = first.copy()
         child_second = second.copy()

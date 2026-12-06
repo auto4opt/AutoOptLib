@@ -7,6 +7,7 @@ populations, random generators, execution state, or a second interpreter.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from functools import wraps
 from numbers import Integral
 from typing import Any, Mapping
 
@@ -14,6 +15,23 @@ import numpy as np
 
 from .components import component_category, component_parent_arity
 from .utils.design import Design
+
+
+def _selection_keyword(cls):
+    """Keep the schema-v2 choose keyword readable by existing Python callers."""
+    init = cls.__init__
+
+    @wraps(init)
+    def compatible_init(self, *args, **kwargs):
+        if "choose" in kwargs:
+            if "selection" in kwargs:
+                raise TypeError("Specify selection only once")
+            kwargs["selection"] = kwargs.pop("choose")
+        init(self, *args, **kwargs)
+
+    cls.__init__ = compatible_init
+    cls.choose = property(lambda self: self.selection)
+    return cls
 
 
 def _names(values, category):
@@ -70,18 +88,19 @@ def _operator(value, category):
     return result
 
 
+@_selection_keyword
 @dataclass(frozen=True)
 class Stage:
     """Optional selection followed by one search/crossover component."""
 
     search: Operator | str
-    choose: Operator | str | None = None
+    selection: Operator | str | None = None
     termination: tuple[float, ...] = (1.0, 1.0)
 
     def __post_init__(self):
         object.__setattr__(self, "search", _operator(self.search, "search"))
-        if self.choose is not None:
-            object.__setattr__(self, "choose", _operator(self.choose, "choose"))
+        if self.selection is not None:
+            object.__setattr__(self, "selection", _operator(self.selection, "selection"))
         termination = np.asarray(self.termination, dtype=float)
         if (
             termination.ndim != 1
@@ -346,8 +365,10 @@ class NodeSpace:
     parameters: tuple = ()
 
     def __post_init__(self):
+        if self.role == "choose":
+            object.__setattr__(self, "role", "selection")
         if self.pathway not in (0, 1) or self.role not in {
-            "choose",
+            "selection",
             "search",
             "update",
         }:
@@ -358,7 +379,7 @@ class NodeSpace:
         if not choices or len(set(choices)) != len(choices):
             raise ValueError("Node choices must be nonempty and unique")
         for name in choices:
-            if name is None and self.role == "choose":
+            if name is None and self.role == "selection":
                 continue
             _require_category(name, self.role)
         object.__setattr__(self, "choices", choices)
@@ -386,9 +407,10 @@ class NodeSpace:
 
     @property
     def location(self):
-        return self.pathway, self.stage, self.role
+        return self.pathway, self.stage, "choose" if self.role == "selection" else self.role
 
 
+@_selection_keyword
 @dataclass(frozen=True)
 class DesignSpace:
     """Restrictions on the existing graph grammar, not a separate search engine.
@@ -399,7 +421,7 @@ class DesignSpace:
     Component and node intervals may fix a value [x,x].
     """
 
-    choose: tuple[str, ...] | None = None
+    selection: tuple[str, ...] | None = None
     search: tuple[str, ...] | None = None
     update: tuple[str, ...] | None = None
     parameters: tuple = ()
@@ -421,7 +443,7 @@ class DesignSpace:
         if self.parameter_scope == "component" and any(n.parameters for n in nodes):
             raise ValueError("Local parameter domains require node scope")
         object.__setattr__(self, "nodes", nodes)
-        for category in ("choose", "search", "update"):
+        for category in ("selection", "search", "update"):
             value = getattr(self, category)
             if value is not None:
                 object.__setattr__(self, category, _names(value, category))
@@ -448,7 +470,7 @@ class DesignSpace:
         )
         parameters = []
         for name, bounds in items:
-            if component_category(name) not in {"choose", "search", "update"}:
+            if component_category(name) not in {"selection", "search", "update"}:
                 raise ValueError(f"Unknown design-space component {name!r}")
             a = np.asarray(bounds, dtype=float)
             if (
@@ -475,7 +497,7 @@ class DesignSpace:
                 dict(
                     pathway=n.pathway,
                     stage=n.stage,
-                    role=n.role,
+                    role=n.location[2],
                     choices=list(n.choices),
                     parameters={
                         name: [list(row) for row in bounds]

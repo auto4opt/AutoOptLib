@@ -62,7 +62,9 @@ class ComponentContract:
             "backends",
         ):
             object.__setattr__(self, field, tuple(getattr(self, field)))
-        if self.category not in {"choose", "search", "update", "archive", "parameter"}:
+        if self.category == "choose":
+            object.__setattr__(self, "category", "selection")
+        if self.category not in {"selection", "search", "update", "archive", "parameter"}:
             raise ValueError("Invalid component category")
         if not isinstance(self.name, str) or not self.name.isidentifier():
             raise ValueError("Component names must be identifiers")
@@ -77,7 +79,7 @@ class ComponentContract:
                 "Dimension parameters require one broadcast parameter spec"
             )
         expected_output = {
-            "choose": "indices",
+            "selection": "indices",
             "search": "decisions",
             "update": "survivors",
             "archive": "archive",
@@ -191,6 +193,7 @@ _NAMES = {
     "search_pso": ("inertia",),
     "search_ica": ("assimilation",),
     "search_reset_n": ("reset_count",),
+    "search_reset_adaptive": ("normal_reset_count", "patience", "pulse_reset_count"),
     "search_reset_rand": ("reset_probability",),
     "search_reset_creep": ("mutation_probability", "step_ratio"),
     "update_simulated_annealing": ("temperature",),
@@ -245,7 +248,7 @@ def get_component_contract(name: str, problem: Any = None) -> ComponentContract:
         specs.append(ParameterSpec(label, lo, hi, kind))
     types = ("continuous", "discrete", "permutation")
     binary = "_bit_" in name or name.startswith("cross_fastga_")
-    if binary or name.startswith("search_reset_") or name == "reinit_discrete":
+    if binary or name.startswith("search_reset_") or name in {"reinit_discrete", "search_coordinate_enumerate"}:
         types = ("discrete",)
     elif name.startswith("cross_order_") or name in {
         "search_swap",
@@ -282,7 +285,11 @@ def get_component_contract(name: str, problem: Any = None) -> ComponentContract:
     if name.endswith("bit_five"):
         minimum = 5
     fields = ()
-    if name in {"search_pso", "para_pso"}:
+    if name == "search_coordinate_enumerate":
+        fields = ("enum_position", "enum_anchor", "enum_value")
+    elif name == "search_reset_adaptive":
+        fields = ("reset_generation", "reset_best", "reset_infeasible", "reset_stale", "reset_pulse")
+    elif name in {"search_pso", "para_pso"}:
         fields = ("V", "Pbest", "Gbest")
     elif name in {"search_cma", "para_cma", "para_cmaes"}:
         fields = ("cma_C", "cma_mean", "cma_pc", "cma_ps", "cma_sigma")
@@ -297,17 +304,18 @@ def get_component_contract(name: str, problem: Any = None) -> ComponentContract:
         types,
         parent_arity=2 if name.startswith("cross_") else 1,
         output_kind={
-            "choose": "indices",
+            "selection": "indices",
             "update": "survivors",
             "archive": "archive",
             "parameter": "state",
         }.get(category, "decisions"),
         needs_fitness=(
-            category in {"choose", "update", "archive", "parameter"}
+            category in {"selection", "update", "archive", "parameter"}
             and name not in {"choose_random", "choose_traverse"}
         )
         or name
         in {
+            "search_reset_adaptive",
             "search_cma",
             "search_ica",
             "search_de_current_best",
@@ -315,7 +323,7 @@ def get_component_contract(name: str, problem: Any = None) -> ComponentContract:
             "search_fastga_de_current_to_pbest",
         },
         state_fields=fields,
-        effects=("rng", "state") if fields else ("rng",),
+        effects=("state",) if name == "search_coordinate_enumerate" else ("rng", "state") if fields else ("rng",),
         backends=("python",) if name in _custom_components else ("python", "native"),
         binary=binary,
         min_dimension=minimum,

@@ -58,7 +58,10 @@ problem = make_problem(reference_objective, bounds=(-5, 5), cpu=cpu)
 `kernel(X, prepared, workspace, objectives, constraints)` writes into the
 provided output buffers. It must not modify input decisions, retain temporary
 buffers, draw random numbers or depend on evaluation order. A matching scalar
-reference remains required. Optional `.[cpu]` dependencies enable Numba kernels.
+reference remains required. With the `.[cpu]` extra, `make_problem(...,
+compile_objective=True)` lets native batch execution try compiling a compatible
+unconstrained scalar objective. Use `compile_helpers` for Python functions that
+the objective calls.
 
 `CPUObjective.from_native(...)` accepts a compatible external native evaluator;
 see its docstring for the function-pointer and buffer contract.

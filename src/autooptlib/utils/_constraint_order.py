@@ -30,14 +30,9 @@ def solution_key(solution):
         fitness = read(name)
         if fitness is not None:
             value = fitness() if callable(fitness) else fitness
-            if not np.isscalar(value):
-                array = np.asarray(value)
-                if array.size != 1:
-                    raise ValueError(
-                        f"Expected a scalar-like value, got shape={array.shape}"
-                    )
-                value = array.item()
-            return False, float(value)
+            if np.size(value) != 1:
+                raise ValueError("Fitness must be scalar-like")
+            return False, float(np.asarray(value).item())
     raise ValueError("A solution must expose a scalar fitness or objective.")
 
 

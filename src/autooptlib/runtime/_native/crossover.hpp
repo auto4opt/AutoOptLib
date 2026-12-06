@@ -18,9 +18,11 @@ NativeResult point_crossover(const std::string &name,
   if(fastga && (n<2||d==0))throw py::value_error("FastGA crossover requires at least two parent solutions and non-empty bit strings.");
   if(fastga)for(py::ssize_t i=0;i<n;++i)if(!aol_x86::binary(input_row<T>(input,i),d))
     throw py::value_error("FastGA bit crossover requires binary decisions in {0, 1}.");
-  if(!fastga && kind=="two" && d<2)throw py::value_error("Two-point crossover requires D >= 2");
-  if(!fastga && points && d<=points)throw py::value_error(std::to_string(points)+"-point crossover requires dimension > "+std::to_string(points)+".");
+  if(!fastga && (kind=="two" || points) && d==0)
+    throw py::value_error("Point crossover requires a nonempty decision vector.");
+  const bool no_interior_cut=!fastga&&d==1&&(kind=="two"||points>0);
   if(kind=="n"&&points<1)throw py::value_error("The number of crossover points must be positive.");
+  if(!fastga&&points>0)points=std::min<int64_t>(points,d-1);
   if(fastga&&points&&d<2)throw py::value_error("FastGA n-point crossover requires at least two bits.");
   if(fragment_sink&&!fastga&&kind=="uniform"&&private_input) {
     auto prepared=fragment_sink;prepared->configure(FragmentKind::UniformCross,n,d);
@@ -54,7 +56,7 @@ NativeResult point_crossover(const std::string &name,
   ScratchVector<int64_t> cuts_lease;auto &cuts=cuts_lease.values;
   ScratchVector<double> coins_lease;auto &coins=coins_lease.values;
   if(!fastga&&kind=="one")rng.integers(0,d,one_cuts.mutable_data(),half);
-  if(!fastga&&kind=="two")for(py::ssize_t i=0;i<half;++i) {
+  if(!fastga&&kind=="two"&&!no_interior_cut)for(py::ssize_t i=0;i<half;++i) {
     auto p=rng.choice(d,2,false);std::sort(p.begin(),p.end());cuts.insert(cuts.end(),p.begin(),p.end());
   }
   if(!fastga&&kind=="uniform") {rng.uniform(coins,half*d);}
@@ -67,7 +69,9 @@ NativeResult point_crossover(const std::string &name,
       // Load both before writing: p/q may be the compatibility snapshot a/b.
       T first=p[j],second=q[j];a[j]=exchange?second:first;b[j]=exchange?first:second;
     };
-    if(fastga&&kind=="uniform") {
+    if(no_interior_cut) {
+      emit(0,false);
+    } else if(fastga&&kind=="uniform") {
       ScratchVector<int64_t> different_lease;auto &different=different_lease.values;
       aol_x86::differences(p,q,d,different);
       rng.uniform(coins,different.size());

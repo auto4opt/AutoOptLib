@@ -21,4 +21,6 @@ jobs:
       - run: python -m pytest -q
       - run: python examples/design_and_solve.py --output /tmp/autooptlib-python
       - run: python examples/design_and_solve.py --native --output /tmp/autooptlib-native
+      - run: python examples/design_and_solve.py --suite bbob --output /tmp/autooptlib-bbob
+      - run: python examples/design_and_solve.py --suite pbo --native --output /tmp/autooptlib-pbo
       - run: python examples/local_mcp.py

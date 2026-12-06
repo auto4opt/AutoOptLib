@@ -75,8 +75,8 @@ The same problem specification can be sent to `solve`.
 
 Use an importable Python module for a simulator, custom evaluator, or dynamic
 problem. Export named `ProblemDefinition` callables in `PROBLEMS`. A module
-can construct those callables with `make_problem`, the RIS and stacking
-factories, or the advanced [problem contract](custom-problems.md). Its
+can construct those callables with `make_problem` or implement the advanced
+[problem contract](custom-problems.md). Its
 `RUN_OPTIONS` mapping can define named profiles for Python callbacks and
 paths such as `CheckpointDir`. The client selects a profile with `run_profile`.
 

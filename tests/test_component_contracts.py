@@ -55,7 +55,7 @@ def test_best_archive_fitness_fallbacks_and_errors():
         Item(np.array([2]), obj=0.0, con=[2.0]),
     ]
     archive, _ = archive_best(items, [items[0]], "execute")
-    assert archive[-1] is items[1]
+    assert len(archive) == 1 and archive[0] is items[1]
     with pytest.raises(ValueError, match="fitness information"):
         archive_best(1, [], "execute")
     with pytest.raises(ValueError, match="must expose"):

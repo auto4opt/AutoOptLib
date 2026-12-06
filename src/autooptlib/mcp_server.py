@@ -66,7 +66,7 @@ def _pathway(document):
             **{
                 **stage,
                 "search": _operator(stage["search"]),
-                "choose": _operator(stage.get("choose")),
+                **{key: _operator(stage[key]) for key in ("selection", "choose") if key in stage},
             }
         )
         for stage in document["stages"]

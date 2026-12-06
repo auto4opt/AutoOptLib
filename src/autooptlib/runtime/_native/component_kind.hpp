@@ -64,6 +64,8 @@ enum class Operation { unknown,
   reinit_permutation,
   search_reset_one,
   search_reset_n,
+  search_reset_adaptive,
+  search_coordinate_enumerate,
   search_reset_rand,
   search_reset_creep,
   search_bit_uniform,
@@ -155,6 +157,8 @@ inline Operation operation_kind(const std::string &name) {
     {"reinit_permutation",Operation::reinit_permutation},
     {"search_reset_one",Operation::search_reset_one},
     {"search_reset_n",Operation::search_reset_n},
+    {"search_coordinate_enumerate",Operation::search_coordinate_enumerate},
+    {"search_reset_adaptive",Operation::search_reset_adaptive},
     {"search_reset_rand",Operation::search_reset_rand},
     {"search_reset_creep",Operation::search_reset_creep},
     {"search_bit_uniform",Operation::search_bit_uniform},
@@ -200,10 +204,10 @@ struct ComponentMetadata {
     point_normal(name.rfind("cross_point_",0)==0),point_fastga(name.rfind("cross_fastga_",0)==0),
     order(name.rfind("cross_order_",0)==0),reset(name.rfind("search_reset_",0)==0),
     reinit(name.rfind("reinit_",0)==0),de(name.find("_de_")!=std::string::npos),
-    population_context(de||op==Operation::search_pso||op==Operation::search_cma||op==Operation::search_eda),
+    population_context(op==Operation::search_reset_adaptive||de||op==Operation::search_pso||op==Operation::search_cma||op==Operation::search_eda),
     target_indices(de||op==Operation::search_pso) {
-    problem_rng=name=="reinit_continuous"||name=="search_mu_uniform"||name=="search_mu_gaussian"||name=="search_mu_cauchy"||name=="search_eda"||bit_normal||bit_fastga||point_normal||point_fastga||name=="cross_arithmetic"||name=="cross_sim_binary"||name=="search_reset_n"||name=="search_mu_polynomial"||name=="search_ica"||name=="search_cma"||de||name=="choose_elite_fraction"||name=="choose_fastga_proportional"||name=="choose_fastga_stochastic_tournament";
-    random_required=name!="choose_traverse"&&name!="choose_ica"&&name!="cross_arithmetic";
+    problem_rng=name=="reinit_continuous"||name=="search_mu_uniform"||name=="search_mu_gaussian"||name=="search_mu_cauchy"||name=="search_eda"||bit_normal||bit_fastga||point_normal||point_fastga||name=="cross_arithmetic"||name=="cross_sim_binary"||name=="search_reset_adaptive"||name=="search_reset_n"||name=="search_mu_polynomial"||name=="search_ica"||name=="search_cma"||de||name=="choose_elite_fraction"||name=="choose_fastga_proportional"||name=="choose_fastga_stochastic_tournament";
+    random_required=name!="search_coordinate_enumerate"&&name!="choose_traverse"&&name!="choose_ica"&&name!="cross_arithmetic";
     if(update)random_required=name=="update_round_robin"||name=="update_simulated_annealing"||name.find("tournament")!=std::string::npos;
   }
 };

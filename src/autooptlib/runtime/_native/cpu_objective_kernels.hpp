@@ -1,6 +1,5 @@
 #pragma once
 #include "x86_kernels.hpp"
-#include "stacking_cpu_kernel.hpp"
 // Public flat C ABI examples. SIMD lanes are independent candidates; every
 // candidate keeps its original left-to-right multiply/add reduction order.
 extern "C" {
@@ -45,8 +44,6 @@ inline void bind_cpu_objective_kernels(py::module_ &m) {
 #if AOL_X86
       if(vector)fn=&autoopt_cpu_residual_avx2;
 #endif
-    } else if(name=="material_stacking") {
-      fn=&autoopt_cpu_stacking;vector=false;constraints=-1;
     } else throw py::value_error("Unknown ordered CPU objective kernel");
     return py::dict("address"_a=reinterpret_cast<uintptr_t>(fn),"isa"_a=vector?"avx2":"scalar",
                     "constraints"_a=constraints,"lanes"_a=vector?4:1);

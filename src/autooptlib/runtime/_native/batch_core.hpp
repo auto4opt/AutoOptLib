@@ -3,6 +3,7 @@
 #include "batch_access.hpp"
 #include "run_snapshot.hpp"
 #include "batch_plan.hpp"
+#include "python_compat.hpp"
 #include <chrono>
 #include <unordered_set>
 
@@ -24,6 +25,7 @@ struct GenerationResult {
 
 struct BoundEntry {
   py::object spelling=py::none();
+  py::object callback=py::none();
   std::string name;
   Component<NativeMath> *entry=nullptr;
   int arity=1;
@@ -44,6 +46,7 @@ struct BatchCore {
   RandomBinding random_binding;
   BatchAccess access;
   std::unordered_map<std::string,Component<NativeMath>> entries;
+  std::unordered_map<std::string,py::object> batch_callbacks;
   std::unordered_map<std::string,int> arities;
   std::unordered_set<std::string> bound_names;
   py::object registry;
@@ -61,7 +64,7 @@ struct BatchCore {
     bool known=false;for(auto &type:description_types)known|=Py_TYPE(object.ptr())==reinterpret_cast<PyTypeObject *>(type.ptr());
     if(!known||Py_TYPE(object.ptr())->tp_getattro!=PyObject_GenericGetAttr)return py::object();
     const auto &spelling=description_keys.at(key);
-    auto descriptor=PyDict_GetItem(Py_TYPE(object.ptr())->tp_dict,spelling.ptr());
+    auto descriptor=PyDict_GetItem(aol_type_dict(Py_TYPE(object.ptr())),spelling.ptr());
     if(descriptor&&PyDescr_IsData(descriptor))return py::object();
     auto raw=PyObject_GenericGetDict(object.ptr(),nullptr);if(!raw){PyErr_Clear();return py::object();}
     auto dictionary=py::reinterpret_steal<py::dict>(raw);auto value=PyDict_GetItem(dictionary.ptr(),spelling.ptr());
@@ -158,7 +161,7 @@ struct BatchCore {
   py::object read_description(py::handle owner,const char *key) {
     const auto &spelling=description_keys.at(key);
     for(auto &type:description_types)if(Py_TYPE(owner.ptr())==reinterpret_cast<PyTypeObject *>(type.ptr())) {
-      auto descriptor=PyDict_GetItem(Py_TYPE(owner.ptr())->tp_dict,spelling.ptr());
+      auto descriptor=PyDict_GetItem(aol_type_dict(Py_TYPE(owner.ptr())),spelling.ptr());
       if(Py_TYPE(owner.ptr())->tp_getattro!=PyObject_GenericGetAttr||(descriptor&&PyDescr_IsData(descriptor)))break;
       auto dictionary=PyObject_GenericGetDict(owner.ptr(),nullptr);
       if(dictionary) {
@@ -173,8 +176,15 @@ struct BatchCore {
     RegionScope timing(Region::Plan);
     if(!bound.spelling.is(spelling)) {
       bound.spelling=std::move(spelling);bound.name=py::cast<std::string>(bound.spelling);
-      bound.entry=&require(bound.name);bound.arity=arities.at(bound.name);++entry_bindings;
-      bound.data_rows=input_capability(bound.name).indexed_supported;bound.fragment.bind(bound.name);
+      auto callback=batch_callbacks.find(bound.name);
+      if(callback!=batch_callbacks.end()) {
+        bound.callback=callback->second;bound.entry=nullptr;bound.arity=1;
+        bound.data_rows=false;bound.fragment=FragmentBinding{};
+      }else {
+        bound.callback=py::none();bound.entry=&require(bound.name);bound.arity=arities.at(bound.name);
+        bound.data_rows=input_capability(bound.name).indexed_supported;bound.fragment.bind(bound.name);
+      }
+      ++entry_bindings;
     }
     return bound;
   }
@@ -198,7 +208,7 @@ struct BatchCore {
     random_binding.generator=py::none();random_binding.owner=py::object();random_binding.capsule=py::object();random_binding.lock=py::object();
     objective.target=py::none();objective.target_method=py::none();
     data_cost_loader=py::none();fragment_problem_dictionary=py::none();fragment_problem_version=0;
-    bound_paths.clear();bound_names.clear();entries.clear();
+    bound_paths.clear();bound_names.clear();entries.clear();batch_callbacks.clear();
     auto allocations=array_workspace.allocations,reuses=array_workspace.reuses;
     array_workspace=ArrayWorkspace();array_workspace.allocations=allocations;array_workspace.reuses=reuses;
     workspace.numbers.slots.clear();workspace.indices.slots.clear();workspace.masks.slots.clear();
@@ -240,8 +250,13 @@ struct BatchCore {
   void admit_paths(py::sequence pathways) {
     for(auto path:pathways) {
       for(auto stage:path.attr("stages")) {
-        auto name=py::cast<std::string>(stage.attr("search").attr("primary"));require(name);
-        data_plan_candidate|=input_capability(name).indexed_supported;
+        auto name=py::cast<std::string>(stage.attr("search").attr("primary"));
+        if(entries.count(name)&&!py::cast<py::dict>(registry.attr("_custom_components")).contains(py::str(name))) {
+          require(name);data_plan_candidate|=input_capability(name).indexed_supported;
+        }else if(!batch_callbacks.count(name)) {
+          if(!py::cast<bool>(registry.attr("has_batch_search_callback")(name)))require(name);
+          batch_callbacks.emplace(name,registry.attr("get_component")(name,"batch"_a=true));
+        }
         if(!stage.attr("choose").is_none())require(py::cast<std::string>(stage.attr("choose")));
       }
       require(py::cast<std::string>(path.attr("update")));
@@ -300,9 +315,9 @@ struct BatchCore {
       out.indices=raw.value;
       if(name=="archive_statistic"){out.statistics=out.indices;out.indices=py::none();}
       else if(name=="archive_tabu")out.indices=py::none();
-      else if(name!="archive_tabu") {
+      else if(name=="archive_best") {
         auto best=population->take(out.indices,audit_hook.is_none());
-        out.population=archive.is_none()?best:BatchStorage::concatenate({BatchStorage::from_population(archive),best});
+        out.population=best;
       }
       return out;
     }
@@ -456,6 +471,22 @@ struct BatchCore {
     }
     return values;
   }
+  void archive_observed_best(py::sequence names, std::vector<ArchiveValue> &archives,
+                             const RowPtr &best) {
+    if(!best)return;
+    for(py::ssize_t i=0;i<py::len(names);++i) {
+      if(py::cast<std::string>(names[i])!="archive_best")continue;
+      auto &value=archives.at(i);
+      if(value.population&&value.population->size()) {
+        auto previous=minimum(value.population->rows);
+        if(previous&&!(best->key()<previous->key()))continue;
+      }
+      value=ArchiveValue();
+      value.population=BatchStorage::from_rows({best},best->decision.size(),false,storage_metrics);
+      value.population->records_available=false;
+    }
+  }
+
   GenerationResult generation(py::sequence pathways,py::sequence parameters,py::object solutions,std::vector<NativeState> &auxiliary,
                               py::object problem,py::object data,py::object setting,int64_t generation,int64_t remaining,
                               py::sequence archive_names,std::vector<ArchiveValue> &archives,py::object event_budget) {
@@ -522,7 +553,9 @@ struct BatchCore {
       for(py::ssize_t j=0;j<std::min(py::len(stages),py::len(params));++j) {
         if(control->cancelled()) {
           public_rows=boundary_rows(parent);
-          return {parent,used,target,minimum(observed),true};
+          auto best=minimum(observed);
+          archive_observed_best(archive_names,archives,best);
+          return {parent,used,target,best,true};
         }
         if(PyErr_CheckSignals()<0)throw py::error_already_set();
         auto stage=stages[j],param=params[j];
@@ -581,16 +614,26 @@ struct BatchCore {
         ScratchVector<bool> force_lease(selected->size());auto &force=force_lease.values;
         NativeData::Mask mask(force);
         if(!active.empty()) {
-          const auto &metadata=variation.entry->metadata;
-          const bool targets_required=metadata.target_indices&&pool==parent;
+          const bool callback=!variation.callback.is_none();
+          const bool targets_required=(callback||variation.entry->metadata.target_indices)&&pool==parent;
           ScratchVector<int64_t> targets_lease;auto &targets=targets_lease.values;
           if(targets_required)for(auto i:active)targets.push_back(indices[i]);
           ComponentResult varied;
-          {
+          auto source=active.size()==static_cast<size_t>(selected->size())?selected:selected->take(active,audit_hook.is_none());
+          auto parameter=read_description(read_description(param,"search"),"primary");
+          auto target_indices=targets_required?py::object(index_array(targets)):py::none();
+          if(callback) {
+            RegionScope timing(Region::Component);
+            auto batch_type=py::module_::import("autooptlib.runtime.population").attr("PopulationBatch");
+            auto result=variation.callback(source->to_population(batch_type,solution_type),problem,parameter,state.python(),
+                "generation"_a=generation+j,"data"_a=data,"context"_a=parent->to_population(batch_type,solution_type),"targets"_a=target_indices);
+            varied.population=BatchStorage::from_population(result.attr("population"));
+            varied.state=NativeState(py::cast<py::dict>(result.attr("state")));
+            varied.invalidated=result.attr("invalidated");
+          }else {
           if(fragment_admitted(variation,selected,problem,rng,active.size()==static_cast<size_t>(selected->size())))frame.emplace();
           FragmentCapture capture(frame?&*frame:nullptr,fragments_enabled()&&audit_hook.is_none()&&active.size()==static_cast<size_t>(selected->size()));
-          varied=component(name,active.size()==static_cast<size_t>(selected->size())?selected:selected->take(active,audit_hook.is_none()),problem,
-                     read_description(read_description(param,"search"),"primary"),state,generation+j,data,py::none(),metadata.population_context?parent:nullptr,targets_required?py::object(index_array(targets)):py::none(),py::none(),variation.entry,data_plan.rows?1:0);
+          varied=component(name,source,problem,parameter,state,generation+j,data,py::none(),variation.entry->metadata.population_context?parent:nullptr,target_indices,py::none(),variation.entry,data_plan.rows?1:0);
           }
           state=varied.state;
           if(varied.fragment){fragment=varied.fragment;raw_decisions.reset();decisions=py::reinterpret_borrow<py::array>(py::none());}
@@ -653,6 +696,7 @@ struct BatchCore {
     if(interrupted) {
       auto previous=solutions.is_none()?public_rows:BatchStorage::from_solutions(solutions)->rows;
       auto best=minimum(previous,minimum(observed));public_rows=boundary_rows(parent);
+      archive_observed_best(archive_names,archives,best);
       return {parent,used,target,best};
     }
     auto combined=BatchStorage::concatenate(outputs);ScratchVector<int64_t> order_lease;auto &order=order_lease.values;
@@ -685,7 +729,9 @@ struct BatchCore {
     }
     current=next;
     for(py::ssize_t i=0;i<py::len(archive_names);++i) {
-      auto name=py::cast<std::string>(archive_names[i]);py::object archive=archives.at(i).object();
+      auto name=py::cast<std::string>(archive_names[i]);
+      if(name=="archive_best")continue;
+      py::object archive=archives.at(i).object();
       if(name!="archive_statistic"&&!archive.is_none()&&!(population_storage_type&&PyObject_TypeCheck(archive.ptr(),population_storage_type))) {
         if(py::hasattr(archive,"_batch_X"))archive=py::cast(BatchStorage::from_population(archive));
         else archive=py::len(archive)?py::cast(BatchStorage::from_solutions(archive,current->dimension(),current->integer())):py::none();
@@ -695,7 +741,9 @@ struct BatchCore {
       else {archives[i]=ArchiveValue();archives[i].population=result.population;}
     }
     public_rows=boundary_rows(current);
-    return {current,used,target,minimum(public_rows,minimum(observed))};
+    auto best=minimum(public_rows,minimum(observed));
+    archive_observed_best(archive_names,archives,best);
+    return {current,used,target,best};
   }
 };
 }

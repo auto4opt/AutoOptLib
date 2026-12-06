@@ -466,6 +466,7 @@ def _design_checkpoint_signature(
         "SearchMaxAttempts",
         "SearchInitialDesigns",
         "GraphSemantics",
+        "_NativeBatchReference",
         "CheckpointSignature",
         "op_space",
         "all_op",

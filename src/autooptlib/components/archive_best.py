@@ -2,26 +2,21 @@
 
 from __future__ import annotations
 
-import numpy as np
+from itertools import chain
 
-from ._utils import extract_fits
+from ..utils._constraint_order import solution_key
 
 
 def archive_best(*args):
     mode = args[-1]
     if mode == "execute":
-        solution = args[0]
-        curr_archive = args[1] if len(args) > 1 else []
-        fitness = extract_fits(solution)
-        best = int(np.argmin(fitness))
+        previous = args[1] if len(args) > 2 and args[1] is not None else ()
         try:
-            # index into sequence of Solution-like objects
-            best_item = solution[best]
-        except TypeError:
-            # if solution is a custom container, try to recover by getattr
-            seq = list(solution)
-            best_item = seq[best]
-        return list(curr_archive) + [best_item], None
+            candidates = iter(args[0])
+        except TypeError as exc:
+            raise ValueError("Population must contain iterable fitness information") from exc
+        best = min(chain(previous, candidates), key=solution_key, default=None)
+        return ([] if best is None else [best]), None
 
     if mode == "parameter":
         return None, None

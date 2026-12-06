@@ -5,7 +5,7 @@ from typing import Any
 
 import numpy as np
 
-from ..components import compatible_custom_components, get_component
+from ..components import compatible_custom_components, get_component, has_batch_search_callback
 from .design._helpers import get_flex, get_problem_type
 from .design._population import offspring_size_space, population_size_space
 
@@ -185,6 +185,8 @@ def space(problem: Any, setting: Any) -> SimpleNamespace:
             "cross_point_n",
             "search_reset_one",
             "search_reset_n",
+            "search_reset_adaptive",
+            "search_coordinate_enumerate",
             "search_reset_rand",
             "reinit_discrete",
         ]
@@ -404,6 +406,8 @@ def space(problem: Any, setting: Any) -> SimpleNamespace:
             if (
                 str(get_flex(set_obj, "ComponentBackend", "python"))
                 not in contract.backends
+                and not (get_flex(set_obj, "StreamBackend", "python") == "batch"
+                         and has_batch_search_callback(name))
             ):
                 raise ValueError(f"{name} is unavailable on the selected component backend")
 

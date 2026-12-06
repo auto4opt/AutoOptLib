@@ -14,6 +14,8 @@ BOUNDARY_HANDLING_SPACE = ("clip", "reflect", "resample")
 _MUTATION_PREFIXES = (
     "search_mu_",
     "search_reset_",
+    "search_feasible_reset_",
+    "search_group_reassign",
     "search_bit_",
     "search_fastga_de_",
     "search_fastga_bit_",

@@ -973,6 +973,7 @@ def _solve_checkpoint_signature(
     }
     payload = {
         "implementation": "solve-checkpoint-audit2",
+        **({"best_archive": "observed-singleton-v1"} if "archive_best" in archive_names else {}),
         "constraint_order": CONSTRAINT_ORDER_REVISION,
         "stream_implementation": (
             STREAM_IMPLEMENTATION_REVISION
@@ -1068,7 +1069,10 @@ def _repair_decision(decision: np.ndarray, problem: Any, data: Any) -> np.ndarra
     d = repair_sol(d, problem)
     repair_fn = getattr(problem, "repair", None)
     if callable(repair_fn):
-        d = _apply_problem_repair(repair_fn, data, d)
+        if getattr(problem, "_autoopt_repair_uses_rng", False):
+            d = np.asarray(repair_fn(data, d, ensure_rng(problem)))
+        else:
+            d = _apply_problem_repair(repair_fn, data, d)
     else:
         name = getattr(problem, "name", None)
         # Legacy MATLAB-style problem callables expose repair/evaluate through
@@ -1087,12 +1091,32 @@ def _repair_decision(decision: np.ndarray, problem: Any, data: Any) -> np.ndarra
     return d
 
 
-def _evaluate_decisions(decs: np.ndarray, problem: Any, data: Any):
-    """Shared repair and evaluation policy without individual construction."""
+def _repair_decisions(decs: np.ndarray, problem: Any, data: Any):
     decs = np.asarray(decs)
     if decs.ndim != 2:
         raise ValueError("Candidate decisions must be a two-dimensional matrix.")
-    repaired = [_repair_decision(decs[i], problem, data) for i in range(decs.shape[0])]
+    repair_batch = getattr(problem, "_autoopt_repair_batch", None)
+    if repair_batch is None or not len(decs):
+        return [_repair_decision(row, problem, data) for row in decs]
+    if decs.shape[1] != np.asarray(problem.bound).shape[-1]:
+        raise ValueError("Candidate decision dimension does not match the problem bounds.")
+    bounded = repair_sol(decs.astype(float, copy=False), problem)
+    repaired = np.asarray(repair_batch(data, bounded, ensure_rng(problem)))
+    if repaired.shape != decs.shape:
+        raise ValueError("A batch repair hook must preserve the decision matrix shape.")
+    return list(repaired)
+
+
+def _evaluate_decisions(decs: np.ndarray, problem: Any, data: Any):
+    """Shared repair and evaluation policy without individual construction."""
+    repaired = _repair_decisions(decs, problem, data)
+    return repaired, _evaluate_repaired_decisions(repaired, problem, data)
+
+
+def _evaluate_repaired_decisions(repaired, problem, data):
+    cpu = getattr(problem, "_autoopt_cpu_runtime", None)
+    if getattr(problem, "_autoopt_repair_batch", None) is not None and cpu is not None:
+        return cpu.rows(repaired)
 
     cache = getattr(problem, "_autoopt_eval_cache", None)
     unique_repaired = repaired
@@ -1128,7 +1152,7 @@ def _evaluate_decisions(decs: np.ndarray, problem: Any, data: Any):
                 seen.add(key)
                 results.append(unique_results_by_key[key])
 
-    return repaired, results
+    return results
 
 
 _NATIVE_INITIAL_POLICY = tuple((name, globals()[name], globals()[name].__code__) for name in (
@@ -1137,6 +1161,10 @@ _NATIVE_INITIAL_POLICY = tuple((name, globals()[name], globals()[name].__code__)
 
 def make_solutions(decs: np.ndarray, problem: Any, data: Any) -> SolutionSet:
     repaired, results = _evaluate_decisions(decs, problem, data)
+    return _solutions_from_results(repaired, results)
+
+
+def _solutions_from_results(repaired, results):
     items: List[Solution] = []
     for d, (obj, con, acc) in zip(repaired, results):
         feasible = con <= 0.0
@@ -1151,13 +1179,13 @@ def _batch_evaluate_changed(decisions, sources, problem, data, remaining,
     """Evaluation-policy boundary for repairs outside the native clip domain.
 
     Return aligned source positions and raw evaluation records. The repair
-    order, second repair in make_solutions, cache handling and FE cutoff are
+    order, cache handling and FE cutoff are
     shared with the reference; no Solution objects are made here.
     """
     array = np.asarray(decisions)
     if array.ndim == 1:
         array = array.reshape(1, -1)
-    repaired = [_repair_decision(row, problem, data) for row in array]
+    repaired = _repair_decisions(array, problem, data)
     force = np.zeros(len(repaired), dtype=bool)
     if invalidated is not None:
         flags = np.asarray(invalidated, dtype=bool).reshape(-1)
@@ -1177,7 +1205,11 @@ def _batch_evaluate_changed(decisions, sources, problem, data, remaining,
             changed.append(row)
     interrupted = bool(changed) and len(changed) >= int(remaining)
     count = min(len(changed), max(0, int(remaining))) if interrupted else len(changed)
-    inputs, results = _evaluate_decisions(np.vstack(changed[:count]), problem, data) if count else ([], [])
+    inputs = changed[:count]
+    if getattr(problem, "_autoopt_repair_batch", None) is not None:
+        results = _evaluate_repaired_decisions(inputs, problem, data) if count else []
+    else:
+        inputs, results = _evaluate_decisions(np.vstack(inputs), problem, data) if count else ([], [])
     return resolved, count, inputs, results, interrupted
 
 
@@ -1287,14 +1319,36 @@ def _update_archives(
     problem: Any,
 ) -> List[Any]:
     for index, name in enumerate(archive_names):
+        if name == "archive_best":
+            continue
         archive_fn = get_component(name)
-        if name in {"archive_best", "archive_statistic"}:
+        if name == "archive_statistic":
             archives[index], _ = archive_fn(solutions, archives[index], "execute")
         else:
             archives[index], _ = archive_fn(
                 solutions, archives[index], problem, "execute"
             )
     return archives
+
+
+def _archive_observed_best(best, archive_names, archives, *, batch=False):
+    if best is not None:
+        for index, name in enumerate(archive_names):
+            if name == "archive_best":
+                previous = archives[index]
+                if batch and hasattr(previous, "to_solutions"):
+                    previous = previous.to_solutions()
+                records, _ = get_component(name)([best], previous, "execute")
+                if batch:
+                    from ...runtime.population import PopulationBatch
+
+                    record = records[0]
+                    archives[index] = PopulationBatch(
+                        np.asarray(record.dec)[None, :].copy(), [record.fit],
+                        [record.obj], [record.con], auxiliary=[record.acc],
+                    )
+                else:
+                    archives[index] = records
 
 
 def _execute_single_path(
@@ -1393,6 +1447,8 @@ def _execute_single_path(
             if decisions.shape[0] > remaining:
                 decisions = decisions[:remaining]
             new = make_solutions(decisions, problem, data)
+            if "archive_best" in archive_names:
+                _archive_observed_best(min(new, key=solution_key, default=None), archive_names, archives)
             if step.primary == "search_cma":
                 aux_state = get_component("para_cma")(
                     new, problem, aux_state, "solution"
@@ -1669,6 +1725,18 @@ def _stream_evaluate_changed(
     aligned_sources: bool = False,
 ) -> tuple[SolutionSet | None, int, list[Solution]]:
     """Evaluate invalidated decisions while preserving valid FastGA clones."""
+
+    if getattr(problem, "_autoopt_repair_batch", None) is not None:
+        source_x = np.asarray([item.dec for item in sources])
+        resolved, used, inputs, results, interrupted = _batch_evaluate_changed(
+            decisions, {"_batch_X": source_x}, problem, data, remaining_evaluations,
+            invalidated, aligned_sources=aligned_sources,
+        )
+        evaluated = list(_solutions_from_results(inputs, results))
+        if interrupted:
+            return None, used, evaluated
+        fresh = iter(evaluated)
+        return SolutionSet([next(fresh) if i is None else sources[i] for i in resolved]), used, evaluated
 
     array = np.asarray(decisions)
     if array.ndim == 1:
@@ -2321,7 +2389,7 @@ def _run_design(
             for stage in pathway.stages:
                 if (
                     stage.choose is not None
-                    and component_category(stage.choose) != "choose"
+                    and component_category(stage.choose) != "selection"
                 ):
                     raise ValueError(
                         f"Search v6.0 choose component {stage.choose!r} is invalid."
@@ -2558,6 +2626,8 @@ def _run_design(
         else:
             history.append(None)
             fit_history.append(np.inf)
+    batch_archive = stream_graph and getattr(setting, "StreamBackend", "python") == "batch"
+    _archive_observed_best(history[-1], archive_names, archives, batch=batch_archive)
 
     stream_zero_evaluation_generations = 0
     if stream_graph and aux_cache and isinstance(aux_cache[0], dict):
@@ -2647,6 +2717,8 @@ def _run_design(
                 )
                 history.append(best_so_far)
                 fit_history.append(objective_score(best_so_far))
+                if not batch_archive:
+                    _archive_observed_best(best_so_far, archive_names, archives)
             if evals == 0:
                 if not iteration_bests:
                     break
@@ -2786,6 +2858,8 @@ def _run_design(
 
             if not new_items:
                 break
+            if "archive_best" in archive_names:
+                _archive_observed_best(min(new_items, key=solution_key), archive_names, archives)
 
             update_fn = get_component(pathways[0].update)
             update_param = getattr(params[0], "update", None)
@@ -2845,6 +2919,12 @@ def _run_design(
 
     candidates = [item for item in history if item is not None]
     final_solution = min(candidates, key=solution_key) if candidates else None
+    if "archive_best" in archive_names and not stream_graph:
+        final_solution = min(
+            [*candidates, *archives[archive_names.index("archive_best")]],
+            key=solution_key,
+            default=None,
+        )
 
     if checkpoint_path is not None:
         _write_checkpoint(

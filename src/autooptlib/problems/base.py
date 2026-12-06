@@ -63,6 +63,8 @@ def make_problem(
     data_factory: Callable[[Any], Any] | None = None,
     name: str | None = None,
     cpu: CPUObjective | None = None,
+    compile_objective: bool = False,
+    compile_helpers: tuple[Callable, ...] = (),
 ) -> ProblemDefinition:
     """Create an AutoOptLib problem definition from ordinary Python callables.
 
@@ -86,6 +88,13 @@ def make_problem(
     cpu:
         Explicit independent CPU kernel contract. Prepared data is a snapshot;
         the reference callables remain available for existing evaluation policies.
+    compile_objective:
+        Let the native batch backend try compiling the same unconstrained scalar
+        objective with Numba. The objective must be deterministic and free of
+        side effects, use immutable instance data, and return the same float
+        under Python and Numba. Unsupported functions use the Python callback.
+    compile_helpers:
+        Python helper functions called by the objective that Numba should compile.
     """
     if not callable(objective):
         raise TypeError("objective must be callable")
@@ -98,6 +107,10 @@ def make_problem(
         raise TypeError("data_factory must be callable")
     if cpu is not None and not isinstance(cpu, CPUObjective):
         raise TypeError("cpu must be a CPUObjective")
+    if compile_objective and (cpu is not None or constraint is not None):
+        raise ValueError("compile_objective requires an unconstrained objective without an explicit CPU kernel")
+    if compile_helpers and not compile_objective:
+        raise ValueError("compile_helpers requires compile_objective=True")
 
     problem_name = str(name or getattr(objective, "__name__", "user_problem"))
 
@@ -134,6 +147,9 @@ def make_problem(
                     problem.cpu_prepared_data = bound_cpu.prepared
                     problem._autoopt_cpu_reference_evaluate = evaluate_one
                     problem.evaluate = bound_cpu.scalar
+                elif compile_objective:
+                    problem._autoopt_cpu_reference_evaluate = evaluate_one
+                    problem._autoopt_cpu_compile = (objective, entry, compile_helpers)
             return problem_list, data_entries, None
         if normalized_mode == "repair":
             return np.asarray(instances), None, None
@@ -168,6 +184,8 @@ def make_problem(
             "data_factory": data_factory,
             "name": problem_name,
             **({"cpu": cpu} if cpu is not None else {}),
+            **({"compile_objective": True} if compile_objective else {}),
+            **({"compile_helpers": compile_helpers} if compile_helpers else {}),
         },
     )
     return definition

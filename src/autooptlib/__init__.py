@@ -2,16 +2,6 @@
 
 from __future__ import annotations
 
-from autooptlib.problems.applications import (
-    MaterialStackingInstance,
-    RISBeamformingInstance,
-    StackingWeights,
-    generate_ris_instance,
-    generate_stacking_instance,
-    load_ris_matlab,
-    make_material_stacking_problem,
-    make_ris_beamforming_problem,
-)
 from autooptlib.problems.base import ProblemDefinition, make_problem
 from autooptlib.problems.cpu import CPUObjective
 from autooptlib.problems.ioh import (
@@ -83,23 +73,15 @@ __all__ = [
     "Design",
     "IOHInstance",
     "EvaluationWorkerEnvironment",
-    "MaterialStackingInstance",
-    "RISBeamformingInstance",
     "ScheduledTask",
-    "StackingWeights",
     "TaskResources",
     "WorkerContext",
     "autoopt",
     "get_component",
-    "generate_ris_instance",
-    "generate_stacking_instance",
-    "load_ris_matlab",
-    "make_material_stacking_problem",
     "make_bbob_problem",
     "make_ioh_problem",
     "make_pbo_problem",
     "make_problem",
-    "make_ris_beamforming_problem",
     "ObjectiveEvaluationError",
     "ProblemDefinition",
     "load_algorithm",
