@@ -149,6 +149,40 @@ For native CPU execution, add `ComponentBackend="native"` and
 Saved designs preserve their execution contract; load them with the compatible
 backend. Python/event and native/batch trajectories need not be identical.
 
+## Paper comparison methods
+
+Sparkle with SMAC3 and ParadisEO with irace configure eoFastGA. The table links
+to the upstream sources and the revisions recorded for the paper.
+
+| Method or dependency | Upstream source | Version and revision |
+| --- | --- | --- |
+| Sparkle | [ADA-research/Sparkle](https://github.com/ADA-research/Sparkle) | 0.9.6 · [`63a6536b9235`](https://github.com/ADA-research/Sparkle/commit/63a6536b9235af00a76a08844ba7ecd621e66e76) |
+| SMAC3 (Sparkle configurator) | [automl/SMAC3](https://github.com/automl/SMAC3) | 2.3.1 · [`ce7927d46e75`](https://github.com/automl/SMAC3/commit/ce7927d46e753df55bee1ad2e134235175bbb134) |
+| ParadisEO / eoFastGA | [nojhan/paradiseo](https://github.com/nojhan/paradiseo) | [`3259d1b452e4`](https://github.com/nojhan/paradiseo/commit/3259d1b452e4d6625300bea694e933cf12bfffd4) |
+| irace (ParadisEO configurator) | [MLopez-Ibanez/irace](https://github.com/MLopez-Ibanez/irace) | 4.4.3 · [`60148ab2aa39`](https://github.com/MLopez-Ibanez/irace/commit/60148ab2aa39e469dc26242f4c30bc84be9d5f39) |
+| BIPOP-CMA-ES | [CMA-ES/pycma](https://github.com/CMA-ES/pycma) | `cma==4.4.4` · [`e3afb80a129a`](https://github.com/CMA-ES/pycma/commit/e3afb80a129a9bb25c44b2bc5c275f731fb6dfb2) |
+| SHADE | [Ryoji Tanabe's source archive](https://ryojitanabe.github.io/code/SHADE1.1.1_CEC2014_c%2B%2B.zip) | Corrected SHADE 1.1.1 C++ release |
+
+The study used a Python port of the corrected SHADE release with the paper's
+common population-size setting. The SHA-256 of the upstream archive is
+`12d444a5b37d8e2c0a00514713b4584bd4aa00fa4d154d0227e381f874e13491`.
+The benchmark source reference is [IOHexperimenter at `c812d6cc1e04`](https://github.com/IOHprofiler/IOHexperimenter/commit/c812d6cc1e04d338e32cc7c3f6d89298d3a5c323).
+
+The study implemented PSO, GA, ILS, SA, and Sequential Beamforming using the
+algorithm references below.
+
+| Method | Algorithm reference |
+| --- | --- |
+| PSO | [Kennedy and Eberhart (1995)](https://doi.org/10.1109/ICNN.1995.488968) and [Shi and Eberhart (1998)](https://doi.org/10.1109/ICEC.1998.699146) |
+| GA | [Holland (1973)](https://doi.org/10.1137/0202009) |
+| ILS | [Lourenço, Martin, and Stützle (2003)](https://doi.org/10.1007/0-306-48056-5_11) |
+| SA | [Kirkpatrick, Gelatt, and Vecchi (1983)](https://doi.org/10.1126/science.220.4598.671) |
+| Sequential Beamforming | [Di et al. (2020)](https://doi.org/10.1109/JSAC.2020.3000813) |
+
+Random Design, random phase selection, and the stacking greedy heuristic are
+baselines defined in the study. See Sections III-A, III-C, and III-D of the
+supplement for the benchmark and application settings.
+
 ## Source layout
 
 | Path | Contents |
