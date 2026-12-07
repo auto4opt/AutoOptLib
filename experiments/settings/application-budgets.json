@@ -1,0 +1,40 @@
+{
+  "design_seeds": [
+    20261129,
+    20261130,
+    20261201
+  ],
+  "ris": {
+    "train_instances": 10,
+    "validation_instances": 5,
+    "test_instances": 10,
+    "train_fe_per_run": 50000,
+    "train_fe_cap": 500000000,
+    "validation_candidates": 10,
+    "validation_runs": 2,
+    "validation_fe_per_run": 50000,
+    "test_runs_per_design_seed": 10,
+    "test_fe_per_run": 50000,
+    "sequential_stopping": "No improvement in a complete sweep or FE cap; no restart",
+    "design_fe_cap_per_seed": 505000000,
+    "validation_fe_reserve_per_seed": 5000000
+  },
+  "stacking": {
+    "train_instances": 21,
+    "validation_instances": 6,
+    "test_instances": 12,
+    "train_fe_per_run": 50000,
+    "train_fe_cap": 1050000000,
+    "validation_candidates": 10,
+    "validation_runs": 2,
+    "validation_fe_per_run": 50000,
+    "test_runs_per_design_seed": 10,
+    "test_fe_per_run": 100000,
+    "initialization": "Random feasible layouts with random SKU order and one compatible loading option per SKU",
+    "test_panel_reused_across_revisions": true,
+    "design_fe_cap_per_seed": 1056000000,
+    "validation_fe_reserve_per_seed": 6000000,
+    "candidate_limit_per_seed": 1000,
+    "first_candidate_algorithm": "Domain greedy constructor"
+  }
+}

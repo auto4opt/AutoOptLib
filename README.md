@@ -149,6 +149,11 @@ For native CPU execution, add `ComponentBackend="native"` and
 Saved designs preserve their execution contract; load them with the compatible
 backend. Python/event and native/batch trajectories need not be identical.
 
+## Paper experiments
+
+See the [experimental settings and results](experiments/) for the BBOB, PBO,
+and application studies reported in the paper.
+
 ## Paper comparison methods
 
 Sparkle with SMAC3 and ParadisEO with irace configure eoFastGA. The table links
@@ -192,6 +197,7 @@ supplement for the benchmark and application settings.
 | `src/autooptlib/runtime/` | Python runtime and optional native C++ source |
 | `src/autooptlib/problems/` | Custom-problem interfaces and BBOB/PBO adapters |
 | `examples/` | Small runnable usage examples |
+| `experiments/` | Paper settings, frozen task panels, and reported results |
 | `tests/` | Software regression tests |
 | `docs/` | User documentation |
 

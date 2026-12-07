@@ -1,0 +1,1164 @@
+{
+  "score_difference": "reference_python_minus_native_cpu",
+  "tie_tolerance": 1e-12,
+  "table_iii_reported": {
+    "bbob": {
+      "better": 11,
+      "tied": 2,
+      "worse": 11,
+      "nonzero_wilcoxon_pairs": 22,
+      "rank_biserial_correlation": 0.13,
+      "wilcoxon_p": 0.61
+    },
+    "pbo": {
+      "better": 7,
+      "tied": 11,
+      "worse": 5,
+      "nonzero_wilcoxon_pairs": 11,
+      "rank_biserial_correlation": -0.061,
+      "wilcoxon_p": 0.898
+    }
+  },
+  "recomputed_wilcoxon": {
+    "bbob": {
+      "nonzero_pairs": 22,
+      "rank_biserial_correlation": 0.13043478260869565,
+      "two_sided_exact_p": 0.6101517677307129
+    },
+    "pbo": {
+      "nonzero_pairs": 12,
+      "rank_biserial_correlation": 0.02564102564102564,
+      "two_sided_exact_p": 0.9697265625
+    }
+  },
+  "problems": [
+    {
+      "suite": "bbob",
+      "function_id": 1,
+      "reference_python_pooled_score": 8.228927714587817e-15,
+      "native_cpu_pooled_score": 8.228927714587817e-15,
+      "reference_minus_native": 0.0,
+      "by_design_seed": [
+        {
+          "design_seed": 20260731,
+          "reference_python_score": 6.1716957859408914e-15,
+          "native_cpu_score": 6.1716957859408914e-15
+        },
+        {
+          "design_seed": 20260732,
+          "reference_python_score": 3.132538381064082e-05,
+          "native_cpu_score": 3.1977710063083397e-07
+        },
+        {
+          "design_seed": 20260733,
+          "reference_python_score": 6.1716957859408914e-15,
+          "native_cpu_score": 6.1716957859408914e-15
+        }
+      ]
+    },
+    {
+      "suite": "bbob",
+      "function_id": 2,
+      "reference_python_pooled_score": 0.05879967348938603,
+      "native_cpu_pooled_score": 0.4437516352283184,
+      "reference_minus_native": -0.38495196173893237,
+      "by_design_seed": [
+        {
+          "design_seed": 20260731,
+          "reference_python_score": 0.05914055704467371,
+          "native_cpu_score": 0.5616557215392861
+        },
+        {
+          "design_seed": 20260732,
+          "reference_python_score": 0.5434174721494852,
+          "native_cpu_score": 0.5580058983191846
+        },
+        {
+          "design_seed": 20260733,
+          "reference_python_score": 0.0011515034590639445,
+          "native_cpu_score": 0.0013358929705228402
+        }
+      ]
+    },
+    {
+      "suite": "bbob",
+      "function_id": 3,
+      "reference_python_pooled_score": 1.1388261747919608,
+      "native_cpu_pooled_score": 1.0420486925115913,
+      "reference_minus_native": 0.09677748228036953,
+      "by_design_seed": [
+        {
+          "design_seed": 20260731,
+          "reference_python_score": 1.3349691395808154,
+          "native_cpu_score": 1.029612856483448
+        },
+        {
+          "design_seed": 20260732,
+          "reference_python_score": 0.9177437111167149,
+          "native_cpu_score": 0.6402096045470704
+        },
+        {
+          "design_seed": 20260733,
+          "reference_python_score": 1.097587319861631,
+          "native_cpu_score": 1.4152287115244782
+        }
+      ]
+    },
+    {
+      "suite": "bbob",
+      "function_id": 4,
+      "reference_python_pooled_score": 1.02232627257243,
+      "native_cpu_pooled_score": 1.3141578395097626,
+      "reference_minus_native": -0.2918315669373326,
+      "by_design_seed": [
+        {
+          "design_seed": 20260731,
+          "reference_python_score": 0.8510532225758075,
+          "native_cpu_score": 0.9863231650657749
+        },
+        {
+          "design_seed": 20260732,
+          "reference_python_score": 1.267359995768315,
+          "native_cpu_score": 1.3700612791525995
+        },
+        {
+          "design_seed": 20260733,
+          "reference_python_score": 0.9661590087745879,
+          "native_cpu_score": 1.3712523863842556
+        }
+      ]
+    },
+    {
+      "suite": "bbob",
+      "function_id": 5,
+      "reference_python_pooled_score": 0.0,
+      "native_cpu_pooled_score": 0.0,
+      "reference_minus_native": 0.0,
+      "by_design_seed": [
+        {
+          "design_seed": 20260731,
+          "reference_python_score": 0.0,
+          "native_cpu_score": 0.0
+        },
+        {
+          "design_seed": 20260732,
+          "reference_python_score": 0.0,
+          "native_cpu_score": 0.0
+        },
+        {
+          "design_seed": 20260733,
+          "reference_python_score": 9.160596623991972e-12,
+          "native_cpu_score": 0.0
+        }
+      ]
+    },
+    {
+      "suite": "bbob",
+      "function_id": 6,
+      "reference_python_pooled_score": 0.8344524401892953,
+      "native_cpu_pooled_score": 0.6072290202962102,
+      "reference_minus_native": 0.22722341989308514,
+      "by_design_seed": [
+        {
+          "design_seed": 20260731,
+          "reference_python_score": 0.812948028019553,
+          "native_cpu_score": 0.678012670690523
+        },
+        {
+          "design_seed": 20260732,
+          "reference_python_score": 0.5205059787889984,
+          "native_cpu_score": 0.011510602518164555
+        },
+        {
+          "design_seed": 20260733,
+          "reference_python_score": 1.1994131630114195,
+          "native_cpu_score": 1.0857091837030204
+        }
+      ]
+    },
+    {
+      "suite": "bbob",
+      "function_id": 7,
+      "reference_python_pooled_score": 0.8693600968141313,
+      "native_cpu_pooled_score": 0.7068143520308683,
+      "reference_minus_native": 0.162545744783263,
+      "by_design_seed": [
+        {
+          "design_seed": 20260731,
+          "reference_python_score": 0.8008579894489755,
+          "native_cpu_score": 0.6849093197416637
+        },
+        {
+          "design_seed": 20260732,
+          "reference_python_score": 0.9056308465969137,
+          "native_cpu_score": 0.769625944045377
+        },
+        {
+          "design_seed": 20260733,
+          "reference_python_score": 0.919865285862015,
+          "native_cpu_score": 0.6472445637373551
+        }
+      ]
+    },
+    {
+      "suite": "bbob",
+      "function_id": 8,
+      "reference_python_pooled_score": 1.349178524206746,
+      "native_cpu_pooled_score": 1.2927565797507778,
+      "reference_minus_native": 0.056421944455968154,
+      "by_design_seed": [
+        {
+          "design_seed": 20260731,
+          "reference_python_score": 1.322194764144287,
+          "native_cpu_score": 1.4036196353851356
+        },
+        {
+          "design_seed": 20260732,
+          "reference_python_score": 1.4855444839937384,
+          "native_cpu_score": 1.24058556777084
+        },
+        {
+          "design_seed": 20260733,
+          "reference_python_score": 1.300845108594029,
+          "native_cpu_score": 1.2857958113355543
+        }
+      ]
+    },
+    {
+      "suite": "bbob",
+      "function_id": 9,
+      "reference_python_pooled_score": 1.23102719011183,
+      "native_cpu_pooled_score": 1.2576592798175759,
+      "reference_minus_native": -0.02663208970574593,
+      "by_design_seed": [
+        {
+          "design_seed": 20260731,
+          "reference_python_score": 1.374200058322958,
+          "native_cpu_score": 1.2709134274371976
+        },
+        {
+          "design_seed": 20260732,
+          "reference_python_score": 1.242654772336057,
+          "native_cpu_score": 1.282231383695443
+        },
+        {
+          "design_seed": 20260733,
+          "reference_python_score": 0.6741368686288317,
+          "native_cpu_score": 0.6460605126241127
+        }
+      ]
+    },
+    {
+      "suite": "bbob",
+      "function_id": 10,
+      "reference_python_pooled_score": 3.830726942508858,
+      "native_cpu_pooled_score": 3.7635240584202765,
+      "reference_minus_native": 0.06720288408858144,
+      "by_design_seed": [
+        {
+          "design_seed": 20260731,
+          "reference_python_score": 3.7699445971912535,
+          "native_cpu_score": 3.826467809970304
+        },
+        {
+          "design_seed": 20260732,
+          "reference_python_score": 3.500683892477116,
+          "native_cpu_score": 3.6143346509352803
+        },
+        {
+          "design_seed": 20260733,
+          "reference_python_score": 4.170514691358902,
+          "native_cpu_score": 3.9454416742585283
+        }
+      ]
+    },
+    {
+      "suite": "bbob",
+      "function_id": 11,
+      "reference_python_pooled_score": 1.7214892885653172,
+      "native_cpu_pooled_score": 1.7907558882676373,
+      "reference_minus_native": -0.06926659970232008,
+      "by_design_seed": [
+        {
+          "design_seed": 20260731,
+          "reference_python_score": 1.7793210662099674,
+          "native_cpu_score": 1.7924872878051896
+        },
+        {
+          "design_seed": 20260732,
+          "reference_python_score": 1.9825073912839144,
+          "native_cpu_score": 1.9825073912839144
+        },
+        {
+          "design_seed": 20260733,
+          "reference_python_score": 1.3492099231025951,
+          "native_cpu_score": 1.4932663969882165
+        }
+      ]
+    },
+    {
+      "suite": "bbob",
+      "function_id": 12,
+      "reference_python_pooled_score": 0.4856013389825686,
+      "native_cpu_pooled_score": 0.49043218947081524,
+      "reference_minus_native": -0.004830850488246663,
+      "by_design_seed": [
+        {
+          "design_seed": 20260731,
+          "reference_python_score": 1.0949201807895694,
+          "native_cpu_score": 0.586426000903702
+        },
+        {
+          "design_seed": 20260732,
+          "reference_python_score": 0.24263326362505325,
+          "native_cpu_score": 0.45588863748331754
+        },
+        {
+          "design_seed": 20260733,
+          "reference_python_score": 0.5680894802576351,
+          "native_cpu_score": 0.4336045396504235
+        }
+      ]
+    },
+    {
+      "suite": "bbob",
+      "function_id": 13,
+      "reference_python_pooled_score": 0.500208369039971,
+      "native_cpu_pooled_score": 0.6517083464963427,
+      "reference_minus_native": -0.15149997745637167,
+      "by_design_seed": [
+        {
+          "design_seed": 20260731,
+          "reference_python_score": 0.32127483355892866,
+          "native_cpu_score": 0.39760673002706054
+        },
+        {
+          "design_seed": 20260732,
+          "reference_python_score": 0.28042681845030953,
+          "native_cpu_score": 0.4417076744704969
+        },
+        {
+          "design_seed": 20260733,
+          "reference_python_score": 1.1803871705668036,
+          "native_cpu_score": 1.1087551398185012
+        }
+      ]
+    },
+    {
+      "suite": "bbob",
+      "function_id": 14,
+      "reference_python_pooled_score": 0.001451738959577361,
+      "native_cpu_pooled_score": 0.0014540093841836784,
+      "reference_minus_native": -2.2704246063173002e-06,
+      "by_design_seed": [
+        {
+          "design_seed": 20260731,
+          "reference_python_score": 0.0004086637528054476,
+          "native_cpu_score": 0.000429136118641163
+        },
+        {
+          "design_seed": 20260732,
+          "reference_python_score": 0.0050884947705187025,
+          "native_cpu_score": 0.004176850987682604
+        },
+        {
+          "design_seed": 20260733,
+          "reference_python_score": 0.001451738959577361,
+          "native_cpu_score": 0.0014669448199032499
+        }
+      ]
+    },
+    {
+      "suite": "bbob",
+      "function_id": 15,
+      "reference_python_pooled_score": 1.8591920320580948,
+      "native_cpu_pooled_score": 1.781971924312359,
+      "reference_minus_native": 0.07722010774573573,
+      "by_design_seed": [
+        {
+          "design_seed": 20260731,
+          "reference_python_score": 1.802743497064748,
+          "native_cpu_score": 1.7822684894056646
+        },
+        {
+          "design_seed": 20260732,
+          "reference_python_score": 1.6301487975783553,
+          "native_cpu_score": 1.6046521254309845
+        },
+        {
+          "design_seed": 20260733,
+          "reference_python_score": 1.8287910542163754,
+          "native_cpu_score": 1.611784105074255
+        }
+      ]
+    },
+    {
+      "suite": "bbob",
+      "function_id": 16,
+      "reference_python_pooled_score": 0.6890041915073176,
+      "native_cpu_pooled_score": 0.5977402206861467,
+      "reference_minus_native": 0.09126397082117088,
+      "by_design_seed": [
+        {
+          "design_seed": 20260731,
+          "reference_python_score": 0.2807341090973927,
+          "native_cpu_score": 0.13849219744556762
+        },
+        {
+          "design_seed": 20260732,
+          "reference_python_score": 0.8798734148403318,
+          "native_cpu_score": 0.8869941292376118
+        },
+        {
+          "design_seed": 20260733,
+          "reference_python_score": 0.5236366977623671,
+          "native_cpu_score": 0.5094903171935062
+        }
+      ]
+    },
+    {
+      "suite": "bbob",
+      "function_id": 17,
+      "reference_python_pooled_score": 0.012707817774685212,
+      "native_cpu_pooled_score": 0.011429979822459658,
+      "reference_minus_native": 0.001277837952225554,
+      "by_design_seed": [
+        {
+          "design_seed": 20260731,
+          "reference_python_score": 0.007911967635735213,
+          "native_cpu_score": 0.007579391525883544
+        },
+        {
+          "design_seed": 20260732,
+          "reference_python_score": 0.004795865244261573,
+          "native_cpu_score": 0.002917920447405541
+        },
+        {
+          "design_seed": 20260733,
+          "reference_python_score": 0.33145383301119763,
+          "native_cpu_score": 0.3522703453871813
+        }
+      ]
+    },
+    {
+      "suite": "bbob",
+      "function_id": 18,
+      "reference_python_pooled_score": 0.7104001392339253,
+      "native_cpu_pooled_score": 0.1287683548365383,
+      "reference_minus_native": 0.581631784397387,
+      "by_design_seed": [
+        {
+          "design_seed": 20260731,
+          "reference_python_score": 0.1527259997816335,
+          "native_cpu_score": 0.05719640315526627
+        },
+        {
+          "design_seed": 20260732,
+          "reference_python_score": 0.720978648864944,
+          "native_cpu_score": 0.5677217328818982
+        },
+        {
+          "design_seed": 20260733,
+          "reference_python_score": 0.8462792717639173,
+          "native_cpu_score": 0.10156747621876462
+        }
+      ]
+    },
+    {
+      "suite": "bbob",
+      "function_id": 19,
+      "reference_python_pooled_score": 0.526686627826086,
+      "native_cpu_pooled_score": 0.4540560304386346,
+      "reference_minus_native": 0.07263059738745142,
+      "by_design_seed": [
+        {
+          "design_seed": 20260731,
+          "reference_python_score": 0.4678206592581731,
+          "native_cpu_score": 0.47461638513748355
+        },
+        {
+          "design_seed": 20260732,
+          "reference_python_score": 0.49612544278777754,
+          "native_cpu_score": 0.34034336266782333
+        },
+        {
+          "design_seed": 20260733,
+          "reference_python_score": 0.62673378660567,
+          "native_cpu_score": 0.6312913214709446
+        }
+      ]
+    },
+    {
+      "suite": "bbob",
+      "function_id": 20,
+      "reference_python_pooled_score": 0.30115731295606973,
+      "native_cpu_pooled_score": 0.2882662036474123,
+      "reference_minus_native": 0.012891109308657445,
+      "by_design_seed": [
+        {
+          "design_seed": 20260731,
+          "reference_python_score": 0.3077117002603133,
+          "native_cpu_score": 0.2562876664582164
+        },
+        {
+          "design_seed": 20260732,
+          "reference_python_score": 0.26393529674205857,
+          "native_cpu_score": 0.3029791326328934
+        },
+        {
+          "design_seed": 20260733,
+          "reference_python_score": 0.3323335394015247,
+          "native_cpu_score": 0.3042048002930046
+        }
+      ]
+    },
+    {
+      "suite": "bbob",
+      "function_id": 21,
+      "reference_python_pooled_score": 0.4969049632715609,
+      "native_cpu_pooled_score": 0.5164728365579722,
+      "reference_minus_native": -0.01956787328641124,
+      "by_design_seed": [
+        {
+          "design_seed": 20260731,
+          "reference_python_score": 0.5079853526018341,
+          "native_cpu_score": 0.6338700233490684
+        },
+        {
+          "design_seed": 20260732,
+          "reference_python_score": 0.643843120850767,
+          "native_cpu_score": 0.6915597636828846
+        },
+        {
+          "design_seed": 20260733,
+          "reference_python_score": 0.4518872289632103,
+          "native_cpu_score": 0.4093672028286157
+        }
+      ]
+    },
+    {
+      "suite": "bbob",
+      "function_id": 22,
+      "reference_python_pooled_score": 0.6051777998306657,
+      "native_cpu_pooled_score": 0.6808411059725479,
+      "reference_minus_native": -0.07566330614188221,
+      "by_design_seed": [
+        {
+          "design_seed": 20260731,
+          "reference_python_score": 0.7300395661283726,
+          "native_cpu_score": 0.7812481914687108
+        },
+        {
+          "design_seed": 20260732,
+          "reference_python_score": 0.6458651495685499,
+          "native_cpu_score": 0.6786330542514101
+        },
+        {
+          "design_seed": 20260733,
+          "reference_python_score": 0.6028075844412132,
+          "native_cpu_score": 0.6808329181577006
+        }
+      ]
+    },
+    {
+      "suite": "bbob",
+      "function_id": 23,
+      "reference_python_pooled_score": 0.35477327562176086,
+      "native_cpu_pooled_score": 0.3624728318957741,
+      "reference_minus_native": -0.007699556274013253,
+      "by_design_seed": [
+        {
+          "design_seed": 20260731,
+          "reference_python_score": 0.31010767169104897,
+          "native_cpu_score": 0.3209727934727398
+        },
+        {
+          "design_seed": 20260732,
+          "reference_python_score": 0.3648927415337179,
+          "native_cpu_score": 0.36732596915417454
+        },
+        {
+          "design_seed": 20260733,
+          "reference_python_score": 0.3743973129557345,
+          "native_cpu_score": 0.3853200415945577
+        }
+      ]
+    },
+    {
+      "suite": "bbob",
+      "function_id": 24,
+      "reference_python_pooled_score": 1.9708167869481357,
+      "native_cpu_pooled_score": 1.9782896897264126,
+      "reference_minus_native": -0.007472902778276946,
+      "by_design_seed": [
+        {
+          "design_seed": 20260731,
+          "reference_python_score": 1.920255580839118,
+          "native_cpu_score": 1.9491978575394675
+        },
+        {
+          "design_seed": 20260732,
+          "reference_python_score": 1.9982957596023958,
+          "native_cpu_score": 1.9935812044495618
+        },
+        {
+          "design_seed": 20260733,
+          "reference_python_score": 1.9848095441217508,
+          "native_cpu_score": 1.9769022577010287
+        }
+      ]
+    },
+    {
+      "suite": "pbo",
+      "function_id": 1,
+      "reference_python_pooled_score": 0.0,
+      "native_cpu_pooled_score": 0.0,
+      "reference_minus_native": 0.0,
+      "by_design_seed": [
+        {
+          "design_seed": 20260731,
+          "reference_python_score": 0.0,
+          "native_cpu_score": 0.0
+        },
+        {
+          "design_seed": 20260732,
+          "reference_python_score": 0.0,
+          "native_cpu_score": 0.0
+        },
+        {
+          "design_seed": 20260733,
+          "reference_python_score": 0.0,
+          "native_cpu_score": 0.0
+        }
+      ]
+    },
+    {
+      "suite": "pbo",
+      "function_id": 2,
+      "reference_python_pooled_score": 0.1357870370370368,
+      "native_cpu_pooled_score": 0.1507870370370351,
+      "reference_minus_native": -0.01499999999999832,
+      "by_design_seed": [
+        {
+          "design_seed": 20260731,
+          "reference_python_score": 0.1782870370370334,
+          "native_cpu_score": 0.18953703703703603
+        },
+        {
+          "design_seed": 20260732,
+          "reference_python_score": 0.049999999999998386,
+          "native_cpu_score": 0.0620833333333341
+        },
+        {
+          "design_seed": 20260733,
+          "reference_python_score": 0.16624999999999687,
+          "native_cpu_score": 0.22824074074074496
+        }
+      ]
+    },
+    {
+      "suite": "pbo",
+      "function_id": 3,
+      "reference_python_pooled_score": 0.0,
+      "native_cpu_pooled_score": 0.0,
+      "reference_minus_native": 0.0,
+      "by_design_seed": [
+        {
+          "design_seed": 20260731,
+          "reference_python_score": 0.0,
+          "native_cpu_score": 0.0
+        },
+        {
+          "design_seed": 20260732,
+          "reference_python_score": 0.0,
+          "native_cpu_score": 0.0
+        },
+        {
+          "design_seed": 20260733,
+          "reference_python_score": 0.0,
+          "native_cpu_score": 0.0
+        }
+      ]
+    },
+    {
+      "suite": "pbo",
+      "function_id": 4,
+      "reference_python_pooled_score": 0.0,
+      "native_cpu_pooled_score": 0.0,
+      "reference_minus_native": 0.0,
+      "by_design_seed": [
+        {
+          "design_seed": 20260731,
+          "reference_python_score": 0.0,
+          "native_cpu_score": 0.0
+        },
+        {
+          "design_seed": 20260732,
+          "reference_python_score": 0.0,
+          "native_cpu_score": 0.0
+        },
+        {
+          "design_seed": 20260733,
+          "reference_python_score": 0.0,
+          "native_cpu_score": 0.0
+        }
+      ]
+    },
+    {
+      "suite": "pbo",
+      "function_id": 5,
+      "reference_python_pooled_score": 0.0,
+      "native_cpu_pooled_score": 0.0,
+      "reference_minus_native": 0.0,
+      "by_design_seed": [
+        {
+          "design_seed": 20260731,
+          "reference_python_score": 0.0,
+          "native_cpu_score": 0.0
+        },
+        {
+          "design_seed": 20260732,
+          "reference_python_score": 0.0,
+          "native_cpu_score": 0.0
+        },
+        {
+          "design_seed": 20260733,
+          "reference_python_score": 0.0,
+          "native_cpu_score": 0.0
+        }
+      ]
+    },
+    {
+      "suite": "pbo",
+      "function_id": 6,
+      "reference_python_pooled_score": 0.0,
+      "native_cpu_pooled_score": 0.0,
+      "reference_minus_native": 0.0,
+      "by_design_seed": [
+        {
+          "design_seed": 20260731,
+          "reference_python_score": 0.0,
+          "native_cpu_score": 0.0
+        },
+        {
+          "design_seed": 20260732,
+          "reference_python_score": 0.0,
+          "native_cpu_score": 0.0
+        },
+        {
+          "design_seed": 20260733,
+          "reference_python_score": 0.0,
+          "native_cpu_score": 0.0
+        }
+      ]
+    },
+    {
+      "suite": "pbo",
+      "function_id": 7,
+      "reference_python_pooled_score": 0.13425925925925905,
+      "native_cpu_pooled_score": 0.13953703703703865,
+      "reference_minus_native": -0.005277777777779602,
+      "by_design_seed": [
+        {
+          "design_seed": 20260731,
+          "reference_python_score": 0.13574074074074008,
+          "native_cpu_score": 0.1358333333333358
+        },
+        {
+          "design_seed": 20260732,
+          "reference_python_score": 0.12462962962963019,
+          "native_cpu_score": 0.1410185185185221
+        },
+        {
+          "design_seed": 20260733,
+          "reference_python_score": 0.14064814814814744,
+          "native_cpu_score": 0.14361111111111038
+        }
+      ]
+    },
+    {
+      "suite": "pbo",
+      "function_id": 8,
+      "reference_python_pooled_score": 0.0,
+      "native_cpu_pooled_score": 0.0,
+      "reference_minus_native": 0.0,
+      "by_design_seed": [
+        {
+          "design_seed": 20260731,
+          "reference_python_score": 0.0,
+          "native_cpu_score": 0.0
+        },
+        {
+          "design_seed": 20260732,
+          "reference_python_score": 0.0,
+          "native_cpu_score": 0.0
+        },
+        {
+          "design_seed": 20260733,
+          "reference_python_score": 0.0,
+          "native_cpu_score": 0.0
+        }
+      ]
+    },
+    {
+      "suite": "pbo",
+      "function_id": 9,
+      "reference_python_pooled_score": 0.0008333333333333334,
+      "native_cpu_pooled_score": 0.0,
+      "reference_minus_native": 0.0008333333333333334,
+      "by_design_seed": [
+        {
+          "design_seed": 20260731,
+          "reference_python_score": 0.003981481481481544,
+          "native_cpu_score": 0.007314814814814542
+        },
+        {
+          "design_seed": 20260732,
+          "reference_python_score": 0.0,
+          "native_cpu_score": 0.0
+        },
+        {
+          "design_seed": 20260733,
+          "reference_python_score": 0.003240740740740336,
+          "native_cpu_score": 0.0
+        }
+      ]
+    },
+    {
+      "suite": "pbo",
+      "function_id": 10,
+      "reference_python_pooled_score": 0.0008333333333333334,
+      "native_cpu_pooled_score": 0.0008333333333332845,
+      "reference_minus_native": 4.889751797909625e-17,
+      "by_design_seed": [
+        {
+          "design_seed": 20260731,
+          "reference_python_score": 0.0008333333333333334,
+          "native_cpu_score": 0.0056481481481480585
+        },
+        {
+          "design_seed": 20260732,
+          "reference_python_score": 0.010648148148148386,
+          "native_cpu_score": 0.0
+        },
+        {
+          "design_seed": 20260733,
+          "reference_python_score": 0.0,
+          "native_cpu_score": 0.000833333333333228
+        }
+      ]
+    },
+    {
+      "suite": "pbo",
+      "function_id": 11,
+      "reference_python_pooled_score": 0.0,
+      "native_cpu_pooled_score": 0.0,
+      "reference_minus_native": 0.0,
+      "by_design_seed": [
+        {
+          "design_seed": 20260731,
+          "reference_python_score": 0.0,
+          "native_cpu_score": 0.0
+        },
+        {
+          "design_seed": 20260732,
+          "reference_python_score": 0.0,
+          "native_cpu_score": 0.0
+        },
+        {
+          "design_seed": 20260733,
+          "reference_python_score": 0.0,
+          "native_cpu_score": 0.0
+        }
+      ]
+    },
+    {
+      "suite": "pbo",
+      "function_id": 12,
+      "reference_python_pooled_score": 0.05601851851851588,
+      "native_cpu_pooled_score": 0.05833333333332999,
+      "reference_minus_native": -0.0023148148148141104,
+      "by_design_seed": [
+        {
+          "design_seed": 20260731,
+          "reference_python_score": 0.06527777777777914,
+          "native_cpu_score": 0.06805555555555344
+        },
+        {
+          "design_seed": 20260732,
+          "reference_python_score": 0.06666666666666476,
+          "native_cpu_score": 0.07037037037036631
+        },
+        {
+          "design_seed": 20260733,
+          "reference_python_score": 0.002777777777777717,
+          "native_cpu_score": 0.020833333333332704
+        }
+      ]
+    },
+    {
+      "suite": "pbo",
+      "function_id": 13,
+      "reference_python_pooled_score": 0.0,
+      "native_cpu_pooled_score": 0.0,
+      "reference_minus_native": 0.0,
+      "by_design_seed": [
+        {
+          "design_seed": 20260731,
+          "reference_python_score": 0.0,
+          "native_cpu_score": 0.0
+        },
+        {
+          "design_seed": 20260732,
+          "reference_python_score": 0.0,
+          "native_cpu_score": 0.0
+        },
+        {
+          "design_seed": 20260733,
+          "reference_python_score": 0.0,
+          "native_cpu_score": 0.0
+        }
+      ]
+    },
+    {
+      "suite": "pbo",
+      "function_id": 14,
+      "reference_python_pooled_score": 0.8063888888888859,
+      "native_cpu_pooled_score": 0.8024537037037123,
+      "reference_minus_native": 0.003935185185173662,
+      "by_design_seed": [
+        {
+          "design_seed": 20260731,
+          "reference_python_score": 0.8147222222222185,
+          "native_cpu_score": 0.8128240740740601
+        },
+        {
+          "design_seed": 20260732,
+          "reference_python_score": 0.804907407407386,
+          "native_cpu_score": 0.8009722222222343
+        },
+        {
+          "design_seed": 20260733,
+          "reference_python_score": 0.7887962962962646,
+          "native_cpu_score": 0.7937037037036981
+        }
+      ]
+    },
+    {
+      "suite": "pbo",
+      "function_id": 15,
+      "reference_python_pooled_score": 0.38056620920165746,
+      "native_cpu_pooled_score": 0.39105299097898666,
+      "reference_minus_native": -0.010486781777329202,
+      "by_design_seed": [
+        {
+          "design_seed": 20260731,
+          "reference_python_score": 0.3796446046342053,
+          "native_cpu_score": 0.4430877090296619
+        },
+        {
+          "design_seed": 20260732,
+          "reference_python_score": 0.29964214017630825,
+          "native_cpu_score": 0.3320022693549859
+        },
+        {
+          "design_seed": 20260733,
+          "reference_python_score": 0.4467420380040105,
+          "native_cpu_score": 0.38929706472794895
+        }
+      ]
+    },
+    {
+      "suite": "pbo",
+      "function_id": 16,
+      "reference_python_pooled_score": 0.4867592592592441,
+      "native_cpu_pooled_score": 0.47425925925925433,
+      "reference_minus_native": 0.012499999999989797,
+      "by_design_seed": [
+        {
+          "design_seed": 20260731,
+          "reference_python_score": 0.4389814814814641,
+          "native_cpu_score": 0.4923148148148073
+        },
+        {
+          "design_seed": 20260732,
+          "reference_python_score": 0.4908333333333426,
+          "native_cpu_score": 0.5025925925925859
+        },
+        {
+          "design_seed": 20260733,
+          "reference_python_score": 0.4891203703703883,
+          "native_cpu_score": 0.4107407407407431
+        }
+      ]
+    },
+    {
+      "suite": "pbo",
+      "function_id": 17,
+      "reference_python_pooled_score": 0.7241666666666542,
+      "native_cpu_pooled_score": 0.7507407407407222,
+      "reference_minus_native": -0.026574074074067977,
+      "by_design_seed": [
+        {
+          "design_seed": 20260731,
+          "reference_python_score": 0.7241666666666724,
+          "native_cpu_score": 0.748240740740728
+        },
+        {
+          "design_seed": 20260732,
+          "reference_python_score": 0.719999999999985,
+          "native_cpu_score": 0.7681481481481316
+        },
+        {
+          "design_seed": 20260733,
+          "reference_python_score": 0.7200000000000241,
+          "native_cpu_score": 0.725185185185183
+        }
+      ]
+    },
+    {
+      "suite": "pbo",
+      "function_id": 18,
+      "reference_python_pooled_score": -4.314837512804125,
+      "native_cpu_pooled_score": -4.3249392040427175,
+      "reference_minus_native": 0.01010169123859228,
+      "by_design_seed": [
+        {
+          "design_seed": 20260731,
+          "reference_python_score": -4.381293108545383,
+          "native_cpu_score": -4.417869186398093
+        },
+        {
+          "design_seed": 20260732,
+          "reference_python_score": -4.334136153114301,
+          "native_cpu_score": -4.338852442688243
+        },
+        {
+          "design_seed": 20260733,
+          "reference_python_score": -4.204103331847068,
+          "native_cpu_score": -4.223662862232036
+        }
+      ]
+    },
+    {
+      "suite": "pbo",
+      "function_id": 19,
+      "reference_python_pooled_score": 0.04481481481481479,
+      "native_cpu_pooled_score": 0.04314814814814769,
+      "reference_minus_native": 0.0016666666666671007,
+      "by_design_seed": [
+        {
+          "design_seed": 20260731,
+          "reference_python_score": 0.043148148148146014,
+          "native_cpu_score": 0.044814814814813995
+        },
+        {
+          "design_seed": 20260732,
+          "reference_python_score": 0.04314814814814788,
+          "native_cpu_score": 0.04314814814814653
+        },
+        {
+          "design_seed": 20260733,
+          "reference_python_score": 0.06074074074073863,
+          "native_cpu_score": 0.04314814814814799
+        }
+      ]
+    },
+    {
+      "suite": "pbo",
+      "function_id": 20,
+      "reference_python_pooled_score": 0.05101851851851815,
+      "native_cpu_pooled_score": 0.04240740740740738,
+      "reference_minus_native": 0.008611111111110771,
+      "by_design_seed": [
+        {
+          "design_seed": 20260731,
+          "reference_python_score": 0.050185185185185555,
+          "native_cpu_score": 0.030277777777777754
+        },
+        {
+          "design_seed": 20260732,
+          "reference_python_score": 0.05351851851851818,
+          "native_cpu_score": 0.04407407407407397
+        },
+        {
+          "design_seed": 20260733,
+          "reference_python_score": 0.04722222222222222,
+          "native_cpu_score": 0.050185185185184965
+        }
+      ]
+    },
+    {
+      "suite": "pbo",
+      "function_id": 21,
+      "reference_python_pooled_score": 0.038302469135802306,
+      "native_cpu_pooled_score": 0.019814814814814882,
+      "reference_minus_native": 0.018487654320987423,
+      "by_design_seed": [
+        {
+          "design_seed": 20260731,
+          "reference_python_score": 0.05388888888888912,
+          "native_cpu_score": 0.01666666666666647
+        },
+        {
+          "design_seed": 20260732,
+          "reference_python_score": 0.019444444444444237,
+          "native_cpu_score": 0.03583333333333294
+        },
+        {
+          "design_seed": 20260733,
+          "reference_python_score": 0.014166666666666683,
+          "native_cpu_score": 0.018055555555555214
+        }
+      ]
+    },
+    {
+      "suite": "pbo",
+      "function_id": 22,
+      "reference_python_pooled_score": 0.10238095238095672,
+      "native_cpu_pooled_score": 0.10238095238095725,
+      "reference_minus_native": -5.273559366969494e-16,
+      "by_design_seed": [
+        {
+          "design_seed": 20260731,
+          "reference_python_score": 0.1116666666666463,
+          "native_cpu_score": 0.1116666666666656
+        },
+        {
+          "design_seed": 20260732,
+          "reference_python_score": 0.07642857142856734,
+          "native_cpu_score": 0.0830952380952306
+        },
+        {
+          "design_seed": 20260733,
+          "reference_python_score": 0.12499999999998412,
+          "native_cpu_score": 0.1270238095238037
+        }
+      ]
+    },
+    {
+      "suite": "pbo",
+      "function_id": 23,
+      "reference_python_pooled_score": 0.07222222222223373,
+      "native_cpu_pooled_score": 0.07222222222222566,
+      "reference_minus_native": 8.076872504148014e-15,
+      "by_design_seed": [
+        {
+          "design_seed": 20260731,
+          "reference_python_score": 0.07222222222221976,
+          "native_cpu_score": 0.07222222222221876
+        },
+        {
+          "design_seed": 20260732,
+          "reference_python_score": 0.1611111111110525,
+          "native_cpu_score": 0.08888888888888052
+        },
+        {
+          "design_seed": 20260733,
+          "reference_python_score": 0.07222222222222198,
+          "native_cpu_score": 0.0722222222222211
+        }
+      ]
+    }
+  ]
+}

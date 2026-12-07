@@ -1,0 +1,652 @@
+{
+  "bbob-f01-aol_search-s20260731": {
+    "suite": "bbob",
+    "function_id": 1,
+    "seed": 20260731,
+    "instance": {
+      "budget": 10000,
+      "dimension": 20,
+      "instance": 3,
+      "repeat": 0,
+      "seed": 1290132580
+    },
+    "timing_cap": 9914286
+  },
+  "bbob-f02-aol_search-s20260731": {
+    "suite": "bbob",
+    "function_id": 2,
+    "seed": 20260731,
+    "instance": {
+      "budget": 10000,
+      "dimension": 20,
+      "instance": 9,
+      "repeat": 0,
+      "seed": 2086521392
+    },
+    "timing_cap": 9914286
+  },
+  "bbob-f03-aol_search-s20260731": {
+    "suite": "bbob",
+    "function_id": 3,
+    "seed": 20260731,
+    "instance": {
+      "budget": 10000,
+      "dimension": 20,
+      "instance": 6,
+      "repeat": 0,
+      "seed": 231295559
+    },
+    "timing_cap": 9914286
+  },
+  "bbob-f04-aol_search-s20260731": {
+    "suite": "bbob",
+    "function_id": 4,
+    "seed": 20260731,
+    "instance": {
+      "budget": 10000,
+      "dimension": 20,
+      "instance": 33,
+      "repeat": 0,
+      "seed": 1422168600
+    },
+    "timing_cap": 9914286
+  },
+  "bbob-f05-aol_search-s20260731": {
+    "suite": "bbob",
+    "function_id": 5,
+    "seed": 20260731,
+    "instance": {
+      "budget": 10000,
+      "dimension": 20,
+      "instance": 12,
+      "repeat": 0,
+      "seed": 241160457
+    },
+    "timing_cap": 9914286
+  },
+  "bbob-f06-aol_search-s20260731": {
+    "suite": "bbob",
+    "function_id": 6,
+    "seed": 20260731,
+    "instance": {
+      "budget": 10000,
+      "dimension": 20,
+      "instance": 8,
+      "repeat": 0,
+      "seed": 836992229
+    },
+    "timing_cap": 9914286
+  },
+  "bbob-f07-aol_search-s20260731": {
+    "suite": "bbob",
+    "function_id": 7,
+    "seed": 20260731,
+    "instance": {
+      "budget": 10000,
+      "dimension": 20,
+      "instance": 11,
+      "repeat": 0,
+      "seed": 2121977826
+    },
+    "timing_cap": 9914286
+  },
+  "bbob-f08-aol_search-s20260731": {
+    "suite": "bbob",
+    "function_id": 8,
+    "seed": 20260731,
+    "instance": {
+      "budget": 10000,
+      "dimension": 20,
+      "instance": 9,
+      "repeat": 0,
+      "seed": 1143449272
+    },
+    "timing_cap": 9914286
+  },
+  "bbob-f09-aol_search-s20260731": {
+    "suite": "bbob",
+    "function_id": 9,
+    "seed": 20260731,
+    "instance": {
+      "budget": 10000,
+      "dimension": 20,
+      "instance": 17,
+      "repeat": 0,
+      "seed": 421736966
+    },
+    "timing_cap": 9914286
+  },
+  "bbob-f10-aol_search-s20260731": {
+    "suite": "bbob",
+    "function_id": 10,
+    "seed": 20260731,
+    "instance": {
+      "budget": 10000,
+      "dimension": 20,
+      "instance": 13,
+      "repeat": 0,
+      "seed": 656398380
+    },
+    "timing_cap": 9914286
+  },
+  "bbob-f11-aol_search-s20260731": {
+    "suite": "bbob",
+    "function_id": 11,
+    "seed": 20260731,
+    "instance": {
+      "budget": 10000,
+      "dimension": 20,
+      "instance": 11,
+      "repeat": 0,
+      "seed": 1508200257
+    },
+    "timing_cap": 9914286
+  },
+  "bbob-f12-aol_search-s20260731": {
+    "suite": "bbob",
+    "function_id": 12,
+    "seed": 20260731,
+    "instance": {
+      "budget": 10000,
+      "dimension": 20,
+      "instance": 25,
+      "repeat": 0,
+      "seed": 71104107
+    },
+    "timing_cap": 9914286
+  },
+  "bbob-f13-aol_search-s20260731": {
+    "suite": "bbob",
+    "function_id": 13,
+    "seed": 20260731,
+    "instance": {
+      "budget": 10000,
+      "dimension": 20,
+      "instance": 2,
+      "repeat": 0,
+      "seed": 1372725990
+    },
+    "timing_cap": 9914286
+  },
+  "bbob-f14-aol_search-s20260731": {
+    "suite": "bbob",
+    "function_id": 14,
+    "seed": 20260731,
+    "instance": {
+      "budget": 10000,
+      "dimension": 20,
+      "instance": 1,
+      "repeat": 0,
+      "seed": 391480991
+    },
+    "timing_cap": 9914286
+  },
+  "bbob-f15-aol_search-s20260731": {
+    "suite": "bbob",
+    "function_id": 15,
+    "seed": 20260731,
+    "instance": {
+      "budget": 10000,
+      "dimension": 20,
+      "instance": 30,
+      "repeat": 0,
+      "seed": 47467
+    },
+    "timing_cap": 9914286
+  },
+  "bbob-f16-aol_search-s20260731": {
+    "suite": "bbob",
+    "function_id": 16,
+    "seed": 20260731,
+    "instance": {
+      "budget": 10000,
+      "dimension": 20,
+      "instance": 2,
+      "repeat": 0,
+      "seed": 1321691453
+    },
+    "timing_cap": 9914286
+  },
+  "bbob-f17-aol_search-s20260731": {
+    "suite": "bbob",
+    "function_id": 17,
+    "seed": 20260731,
+    "instance": {
+      "budget": 10000,
+      "dimension": 20,
+      "instance": 2,
+      "repeat": 0,
+      "seed": 1530047321
+    },
+    "timing_cap": 9914286
+  },
+  "bbob-f18-aol_search-s20260731": {
+    "suite": "bbob",
+    "function_id": 18,
+    "seed": 20260731,
+    "instance": {
+      "budget": 10000,
+      "dimension": 20,
+      "instance": 10,
+      "repeat": 0,
+      "seed": 464212670
+    },
+    "timing_cap": 9914286
+  },
+  "bbob-f19-aol_search-s20260731": {
+    "suite": "bbob",
+    "function_id": 19,
+    "seed": 20260731,
+    "instance": {
+      "budget": 10000,
+      "dimension": 20,
+      "instance": 21,
+      "repeat": 0,
+      "seed": 611229988
+    },
+    "timing_cap": 9914286
+  },
+  "bbob-f20-aol_search-s20260731": {
+    "suite": "bbob",
+    "function_id": 20,
+    "seed": 20260731,
+    "instance": {
+      "budget": 10000,
+      "dimension": 20,
+      "instance": 8,
+      "repeat": 0,
+      "seed": 1675425581
+    },
+    "timing_cap": 9914286
+  },
+  "bbob-f21-aol_search-s20260731": {
+    "suite": "bbob",
+    "function_id": 21,
+    "seed": 20260731,
+    "instance": {
+      "budget": 10000,
+      "dimension": 20,
+      "instance": 2,
+      "repeat": 0,
+      "seed": 2067667974
+    },
+    "timing_cap": 9914286
+  },
+  "bbob-f22-aol_search-s20260731": {
+    "suite": "bbob",
+    "function_id": 22,
+    "seed": 20260731,
+    "instance": {
+      "budget": 10000,
+      "dimension": 20,
+      "instance": 5,
+      "repeat": 0,
+      "seed": 11263947
+    },
+    "timing_cap": 9914286
+  },
+  "bbob-f23-aol_search-s20260731": {
+    "suite": "bbob",
+    "function_id": 23,
+    "seed": 20260731,
+    "instance": {
+      "budget": 10000,
+      "dimension": 20,
+      "instance": 26,
+      "repeat": 0,
+      "seed": 2132963676
+    },
+    "timing_cap": 9914286
+  },
+  "bbob-f24-aol_search-s20260731": {
+    "suite": "bbob",
+    "function_id": 24,
+    "seed": 20260731,
+    "instance": {
+      "budget": 10000,
+      "dimension": 20,
+      "instance": 4,
+      "repeat": 0,
+      "seed": 235994015
+    },
+    "timing_cap": 9914286
+  },
+  "pbo-f01-aol_search-s20260731": {
+    "suite": "pbo",
+    "function_id": 1,
+    "seed": 20260731,
+    "instance": {
+      "budget": 22500,
+      "dimension": 225,
+      "instance": 29,
+      "repeat": 0,
+      "seed": 1160849221
+    },
+    "timing_cap": 21475862
+  },
+  "pbo-f02-aol_search-s20260731": {
+    "suite": "pbo",
+    "function_id": 2,
+    "seed": 20260731,
+    "instance": {
+      "budget": 22500,
+      "dimension": 225,
+      "instance": 14,
+      "repeat": 0,
+      "seed": 2125988361
+    },
+    "timing_cap": 21475862
+  },
+  "pbo-f03-aol_search-s20260731": {
+    "suite": "pbo",
+    "function_id": 3,
+    "seed": 20260731,
+    "instance": {
+      "budget": 22500,
+      "dimension": 225,
+      "instance": 6,
+      "repeat": 0,
+      "seed": 1284565234
+    },
+    "timing_cap": 21475862
+  },
+  "pbo-f04-aol_search-s20260731": {
+    "suite": "pbo",
+    "function_id": 4,
+    "seed": 20260731,
+    "instance": {
+      "budget": 22500,
+      "dimension": 225,
+      "instance": 4,
+      "repeat": 0,
+      "seed": 1060808245
+    },
+    "timing_cap": 21475862
+  },
+  "pbo-f05-aol_search-s20260731": {
+    "suite": "pbo",
+    "function_id": 5,
+    "seed": 20260731,
+    "instance": {
+      "budget": 22500,
+      "dimension": 225,
+      "instance": 13,
+      "repeat": 0,
+      "seed": 18210161
+    },
+    "timing_cap": 21475862
+  },
+  "pbo-f06-aol_search-s20260731": {
+    "suite": "pbo",
+    "function_id": 6,
+    "seed": 20260731,
+    "instance": {
+      "budget": 22500,
+      "dimension": 225,
+      "instance": 39,
+      "repeat": 0,
+      "seed": 1370946818
+    },
+    "timing_cap": 21475862
+  },
+  "pbo-f07-aol_search-s20260731": {
+    "suite": "pbo",
+    "function_id": 7,
+    "seed": 20260731,
+    "instance": {
+      "budget": 22500,
+      "dimension": 225,
+      "instance": 21,
+      "repeat": 0,
+      "seed": 731004207
+    },
+    "timing_cap": 21475862
+  },
+  "pbo-f08-aol_search-s20260731": {
+    "suite": "pbo",
+    "function_id": 8,
+    "seed": 20260731,
+    "instance": {
+      "budget": 22500,
+      "dimension": 225,
+      "instance": 5,
+      "repeat": 0,
+      "seed": 486526092
+    },
+    "timing_cap": 21475862
+  },
+  "pbo-f09-aol_search-s20260731": {
+    "suite": "pbo",
+    "function_id": 9,
+    "seed": 20260731,
+    "instance": {
+      "budget": 22500,
+      "dimension": 225,
+      "instance": 18,
+      "repeat": 0,
+      "seed": 565305719
+    },
+    "timing_cap": 21475862
+  },
+  "pbo-f10-aol_search-s20260731": {
+    "suite": "pbo",
+    "function_id": 10,
+    "seed": 20260731,
+    "instance": {
+      "budget": 22500,
+      "dimension": 225,
+      "instance": 43,
+      "repeat": 0,
+      "seed": 1313786992
+    },
+    "timing_cap": 21475862
+  },
+  "pbo-f11-aol_search-s20260731": {
+    "suite": "pbo",
+    "function_id": 11,
+    "seed": 20260731,
+    "instance": {
+      "budget": 22500,
+      "dimension": 225,
+      "instance": 20,
+      "repeat": 0,
+      "seed": 1223420878
+    },
+    "timing_cap": 21475862
+  },
+  "pbo-f12-aol_search-s20260731": {
+    "suite": "pbo",
+    "function_id": 12,
+    "seed": 20260731,
+    "instance": {
+      "budget": 22500,
+      "dimension": 225,
+      "instance": 26,
+      "repeat": 0,
+      "seed": 1328416032
+    },
+    "timing_cap": 21475862
+  },
+  "pbo-f13-aol_search-s20260731": {
+    "suite": "pbo",
+    "function_id": 13,
+    "seed": 20260731,
+    "instance": {
+      "budget": 22500,
+      "dimension": 225,
+      "instance": 27,
+      "repeat": 0,
+      "seed": 180750048
+    },
+    "timing_cap": 21475862
+  },
+  "pbo-f14-aol_search-s20260731": {
+    "suite": "pbo",
+    "function_id": 14,
+    "seed": 20260731,
+    "instance": {
+      "budget": 22500,
+      "dimension": 225,
+      "instance": 10,
+      "repeat": 0,
+      "seed": 768096147
+    },
+    "timing_cap": 21475862
+  },
+  "pbo-f15-aol_search-s20260731": {
+    "suite": "pbo",
+    "function_id": 15,
+    "seed": 20260731,
+    "instance": {
+      "budget": 22500,
+      "dimension": 225,
+      "instance": 8,
+      "repeat": 0,
+      "seed": 1600091969
+    },
+    "timing_cap": 21475862
+  },
+  "pbo-f16-aol_search-s20260731": {
+    "suite": "pbo",
+    "function_id": 16,
+    "seed": 20260731,
+    "instance": {
+      "budget": 22500,
+      "dimension": 225,
+      "instance": 2,
+      "repeat": 0,
+      "seed": 1182812834
+    },
+    "timing_cap": 21475862
+  },
+  "pbo-f17-aol_search-s20260731": {
+    "suite": "pbo",
+    "function_id": 17,
+    "seed": 20260731,
+    "instance": {
+      "budget": 22500,
+      "dimension": 225,
+      "instance": 37,
+      "repeat": 0,
+      "seed": 611615449
+    },
+    "timing_cap": 21475862
+  },
+  "pbo-f18-aol_search-s20260731": {
+    "suite": "pbo",
+    "function_id": 18,
+    "seed": 20260731,
+    "instance": {
+      "budget": 22500,
+      "dimension": 225,
+      "instance": 1,
+      "repeat": 0,
+      "seed": 216767496
+    },
+    "timing_cap": 21475862
+  },
+  "pbo-f19-aol_search-s20260731": {
+    "suite": "pbo",
+    "function_id": 19,
+    "seed": 20260731,
+    "instance": {
+      "budget": 22500,
+      "dimension": 225,
+      "instance": 6,
+      "repeat": 0,
+      "seed": 1437073499
+    },
+    "timing_cap": 21475862
+  },
+  "pbo-f20-aol_search-s20260731": {
+    "suite": "pbo",
+    "function_id": 20,
+    "seed": 20260731,
+    "instance": {
+      "budget": 22500,
+      "dimension": 225,
+      "instance": 6,
+      "repeat": 0,
+      "seed": 602444921
+    },
+    "timing_cap": 21475862
+  },
+  "pbo-f21-aol_search-s20260731": {
+    "suite": "pbo",
+    "function_id": 21,
+    "seed": 20260731,
+    "instance": {
+      "budget": 22500,
+      "dimension": 225,
+      "instance": 14,
+      "repeat": 0,
+      "seed": 67581560
+    },
+    "timing_cap": 21475862
+  },
+  "pbo-f22-aol_search-s20260731": {
+    "suite": "pbo",
+    "function_id": 22,
+    "seed": 20260731,
+    "instance": {
+      "budget": 22500,
+      "dimension": 225,
+      "instance": 3,
+      "repeat": 0,
+      "seed": 422009412
+    },
+    "timing_cap": 21475862
+  },
+  "pbo-f23-aol_search-s20260731": {
+    "suite": "pbo",
+    "function_id": 23,
+    "seed": 20260731,
+    "instance": {
+      "budget": 22500,
+      "dimension": 225,
+      "instance": 18,
+      "repeat": 0,
+      "seed": 597845451
+    },
+    "timing_cap": 21475862
+  },
+  "ris": {
+    "suite": "ris",
+    "seed": 20261129,
+    "instance": "train-280-0",
+    "candidate_run_fe": 50000,
+    "timing_cap": 50000000
+  },
+  "stacking": {
+    "suite": "stacking",
+    "seed": 20261129,
+    "instance": "25",
+    "candidate_run_fe": 25000,
+    "timing_cap": 49857143
+  },
+  "objective_microbenchmarks": {
+    "ris": [
+      {
+        "instance": "train-120-0",
+        "elements": 120,
+        "evaluations_per_repeat": 500,
+        "batch_size": 1,
+        "repeats": 5
+      },
+      {
+        "instance": "train-400-0",
+        "elements": 400,
+        "evaluations_per_repeat": 500,
+        "batch_size": 1,
+        "repeats": 5
+      }
+    ],
+    "stacking": {
+      "instance": "25",
+      "candidates": 10,
+      "evaluations_per_round": 250000,
+      "requests_per_round": 9519,
+      "repeats": 5
+    }
+  }
+}

@@ -1,0 +1,256 @@
+{
+  "panels": {
+    "train": [
+      "train-120-0",
+      "train-120-1",
+      "train-160-0",
+      "train-160-1",
+      "train-280-0",
+      "train-280-1",
+      "train-320-0",
+      "train-320-1",
+      "train-400-0",
+      "train-400-1"
+    ],
+    "validation": [
+      "validation-120-0",
+      "validation-160-0",
+      "validation-280-0",
+      "validation-320-0",
+      "validation-400-0"
+    ],
+    "test": [
+      "test-120-0",
+      "test-120-1",
+      "test-160-0",
+      "test-160-1",
+      "test-280-0",
+      "test-280-1",
+      "test-320-0",
+      "test-320-1",
+      "test-400-0",
+      "test-400-1"
+    ]
+  },
+  "metadata": {
+    "train-120-0": {
+      "dimension": 120,
+      "historical": false,
+      "seed": 20262404,
+      "phase_bits": 2,
+      "power": 1.5848931924611136,
+      "noise": 1.0
+    },
+    "train-120-1": {
+      "dimension": 120,
+      "historical": false,
+      "seed": 20262405,
+      "phase_bits": 2,
+      "power": 1.5848931924611136,
+      "noise": 1.0
+    },
+    "train-160-0": {
+      "dimension": 160,
+      "historical": false,
+      "seed": 20262804,
+      "phase_bits": 2,
+      "power": 1.5848931924611136,
+      "noise": 1.0
+    },
+    "train-160-1": {
+      "dimension": 160,
+      "historical": false,
+      "seed": 20262805,
+      "phase_bits": 2,
+      "power": 1.5848931924611136,
+      "noise": 1.0
+    },
+    "train-280-0": {
+      "dimension": 280,
+      "historical": false,
+      "seed": 20264004,
+      "phase_bits": 2,
+      "power": 1.5848931924611136,
+      "noise": 1.0
+    },
+    "train-280-1": {
+      "dimension": 280,
+      "historical": false,
+      "seed": 20264005,
+      "phase_bits": 2,
+      "power": 1.5848931924611136,
+      "noise": 1.0
+    },
+    "train-320-0": {
+      "dimension": 320,
+      "historical": false,
+      "seed": 20264404,
+      "phase_bits": 2,
+      "power": 1.5848931924611136,
+      "noise": 1.0
+    },
+    "train-320-1": {
+      "dimension": 320,
+      "historical": false,
+      "seed": 20264405,
+      "phase_bits": 2,
+      "power": 1.5848931924611136,
+      "noise": 1.0
+    },
+    "train-400-0": {
+      "dimension": 400,
+      "historical": false,
+      "seed": 20265204,
+      "phase_bits": 2,
+      "power": 1.5848931924611136,
+      "noise": 1.0
+    },
+    "train-400-1": {
+      "dimension": 400,
+      "historical": false,
+      "seed": 20265205,
+      "phase_bits": 2,
+      "power": 1.5848931924611136,
+      "noise": 1.0
+    },
+    "validation-120-0": {
+      "dimension": 120,
+      "historical": false,
+      "seed": 20362404,
+      "phase_bits": 2,
+      "power": 1.5848931924611136,
+      "noise": 1.0
+    },
+    "validation-160-0": {
+      "dimension": 160,
+      "historical": false,
+      "seed": 20362804,
+      "phase_bits": 2,
+      "power": 1.5848931924611136,
+      "noise": 1.0
+    },
+    "validation-280-0": {
+      "dimension": 280,
+      "historical": false,
+      "seed": 20364004,
+      "phase_bits": 2,
+      "power": 1.5848931924611136,
+      "noise": 1.0
+    },
+    "validation-320-0": {
+      "dimension": 320,
+      "historical": false,
+      "seed": 20364404,
+      "phase_bits": 2,
+      "power": 1.5848931924611136,
+      "noise": 1.0
+    },
+    "validation-400-0": {
+      "dimension": 400,
+      "historical": false,
+      "seed": 20365204,
+      "phase_bits": 2,
+      "power": 1.5848931924611136,
+      "noise": 1.0
+    },
+    "test-120-0": {
+      "dimension": 120,
+      "historical": false,
+      "seed": 20462404,
+      "phase_bits": 2,
+      "power": 1.5848931924611136,
+      "noise": 1.0
+    },
+    "test-120-1": {
+      "dimension": 120,
+      "historical": false,
+      "seed": 20462405,
+      "phase_bits": 2,
+      "power": 1.5848931924611136,
+      "noise": 1.0
+    },
+    "test-160-0": {
+      "dimension": 160,
+      "historical": false,
+      "seed": 20462804,
+      "phase_bits": 2,
+      "power": 1.5848931924611136,
+      "noise": 1.0
+    },
+    "test-160-1": {
+      "dimension": 160,
+      "historical": false,
+      "seed": 20462805,
+      "phase_bits": 2,
+      "power": 1.5848931924611136,
+      "noise": 1.0
+    },
+    "test-280-0": {
+      "dimension": 280,
+      "historical": false,
+      "seed": 20464004,
+      "phase_bits": 2,
+      "power": 1.5848931924611136,
+      "noise": 1.0
+    },
+    "test-280-1": {
+      "dimension": 280,
+      "historical": false,
+      "seed": 20464005,
+      "phase_bits": 2,
+      "power": 1.5848931924611136,
+      "noise": 1.0
+    },
+    "test-320-0": {
+      "dimension": 320,
+      "historical": false,
+      "seed": 20464404,
+      "phase_bits": 2,
+      "power": 1.5848931924611136,
+      "noise": 1.0
+    },
+    "test-320-1": {
+      "dimension": 320,
+      "historical": false,
+      "seed": 20464405,
+      "phase_bits": 2,
+      "power": 1.5848931924611136,
+      "noise": 1.0
+    },
+    "test-400-0": {
+      "dimension": 400,
+      "historical": false,
+      "seed": 20465204,
+      "phase_bits": 2,
+      "power": 1.5848931924611136,
+      "noise": 1.0
+    },
+    "test-400-1": {
+      "dimension": 400,
+      "historical": false,
+      "seed": 20465205,
+      "phase_bits": 2,
+      "power": 1.5848931924611136,
+      "noise": 1.0
+    }
+  },
+  "channel_seed_formula": "20261204 + 100000 * split_index + 10 * RIS_size + channel_index",
+  "split_order": [
+    "train",
+    "validation",
+    "test"
+  ],
+  "channel_indices": {
+    "train": [
+      0,
+      1
+    ],
+    "validation": [
+      0
+    ],
+    "test": [
+      0,
+      1
+    ]
+  }
+}

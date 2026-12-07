@@ -1,0 +1,91 @@
+{
+  "ris": [
+    {
+      "elements": 120,
+      "median_sum_rate_bit_per_second_per_hz": {
+        "ga": 38.065,
+        "ils": 30.794,
+        "sa": 35.669,
+        "random_phase": 31.172,
+        "sequential": 41.242,
+        "autooptlib": 42.309
+      }
+    },
+    {
+      "elements": 160,
+      "median_sum_rate_bit_per_second_per_hz": {
+        "ga": 40.44,
+        "ils": 33.182,
+        "sa": 37.809,
+        "random_phase": 33.603,
+        "sequential": 45.507,
+        "autooptlib": 46.16
+      }
+    },
+    {
+      "elements": 280,
+      "median_sum_rate_bit_per_second_per_hz": {
+        "ga": 44.183,
+        "ils": 36.872,
+        "sa": 41.481,
+        "random_phase": 37.353,
+        "sequential": 52.637,
+        "autooptlib": 52.82
+      }
+    },
+    {
+      "elements": 320,
+      "median_sum_rate_bit_per_second_per_hz": {
+        "ga": 43.183,
+        "ils": 35.973,
+        "sa": 40.377,
+        "random_phase": 36.319,
+        "sequential": 52.653,
+        "autooptlib": 52.819
+      }
+    },
+    {
+      "elements": 400,
+      "median_sum_rate_bit_per_second_per_hz": {
+        "ga": 44.517,
+        "ils": 37.441,
+        "sa": 41.539,
+        "random_phase": 37.733,
+        "sequential": 55.413,
+        "autooptlib": 55.504
+      }
+    }
+  ],
+  "stacking": [
+    {
+      "method": "autooptlib",
+      "mean_unused_rack_volume_m3": 7.709,
+      "runs_at_or_below_greedy": 360,
+      "test_runs_compared_with_greedy": 360
+    },
+    {
+      "method": "greedy",
+      "mean_unused_rack_volume_m3": 7.796,
+      "runs_at_or_below_greedy": null,
+      "test_runs_compared_with_greedy": null
+    },
+    {
+      "method": "ga",
+      "mean_unused_rack_volume_m3": 46.79,
+      "runs_at_or_below_greedy": 30,
+      "test_runs_compared_with_greedy": 360
+    },
+    {
+      "method": "ils",
+      "mean_unused_rack_volume_m3": 70.158,
+      "runs_at_or_below_greedy": 1,
+      "test_runs_compared_with_greedy": 360
+    },
+    {
+      "method": "sa",
+      "mean_unused_rack_volume_m3": 66.19,
+      "runs_at_or_below_greedy": 1,
+      "test_runs_compared_with_greedy": 360
+    }
+  ]
+}

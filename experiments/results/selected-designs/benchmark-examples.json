@@ -1,0 +1,303 @@
+{
+  "selection": "Best test score among the three validation-selected designs; examples do not replace the three-seed table aggregation",
+  "designs": [
+    {
+      "main_algorithm_number": 1,
+      "suite": "bbob",
+      "function_id": 8,
+      "design_seed": 20260733,
+      "artifact_sha256": "b390f1a7ba229045263e15520a67cee4faa8be4ae6f3038be323c4658fc00f48",
+      "algorithm": {
+        "configuration": {
+          "boundary_handling": "clip",
+          "crossover_rate": 1.0,
+          "mutation_rate": 1.0,
+          "offspring_size": 8,
+          "population_size": 83
+        },
+        "execution_semantics": "stream_graph_v2",
+        "pathways": [
+          {
+            "archive": [],
+            "choose": "choose_elite_fraction",
+            "choose_parameter": [
+              0.9999797436793036
+            ],
+            "search": [
+              {
+                "choose": "choose_elite_fraction",
+                "choose_parameter": [
+                  0.9999797436793036
+                ],
+                "primary": "search_cma",
+                "primary_parameter": null,
+                "secondary": null,
+                "secondary_parameter": null,
+                "termination": [
+                  0.05,
+                  10.0
+                ]
+              }
+            ],
+            "update": "update_ssga_fastga_worst",
+            "update_parameter": null
+          }
+        ],
+        "schema": "autooptlib.algorithm",
+        "schema_version": 2
+      }
+    },
+    {
+      "main_algorithm_number": 2,
+      "suite": "bbob",
+      "function_id": 7,
+      "design_seed": 20260731,
+      "artifact_sha256": "385253b51ed33e4ac65b48a7383d01a7e14a460456b0a72faa4e6c01ecb7af47",
+      "algorithm": {
+        "configuration": {
+          "boundary_handling": "resample",
+          "crossover_rate": 0.8671226330368837,
+          "mutation_rate": 0.6976126575622219,
+          "offspring_size": 46,
+          "population_size": 100
+        },
+        "execution_semantics": "stream_graph_v2",
+        "pathways": [
+          {
+            "archive": [],
+            "choose": null,
+            "choose_parameter": null,
+            "search": [
+              {
+                "choose": null,
+                "choose_parameter": null,
+                "primary": "search_cma",
+                "primary_parameter": null,
+                "secondary": null,
+                "secondary_parameter": null,
+                "termination": [
+                  0.05,
+                  10.0
+                ]
+              }
+            ],
+            "update": "update_round_robin",
+            "update_parameter": null
+          },
+          {
+            "archive": [],
+            "choose": "choose_traverse",
+            "choose_parameter": null,
+            "search": [
+              {
+                "choose": "choose_traverse",
+                "choose_parameter": null,
+                "primary": "cross_arithmetic",
+                "primary_parameter": [
+                  0.27043106623950586
+                ],
+                "secondary": null,
+                "secondary_parameter": null,
+                "termination": [
+                  0.05,
+                  10.0
+                ]
+              },
+              {
+                "choose": "choose_random",
+                "choose_parameter": null,
+                "primary": "search_mu_polynomial",
+                "primary_parameter": [
+                  0.16408394452001782,
+                  31.326330870376466
+                ],
+                "secondary": null,
+                "secondary_parameter": null,
+                "termination": [
+                  0.05,
+                  10.0
+                ]
+              }
+            ],
+            "update": "update_pairwise",
+            "update_parameter": null
+          }
+        ],
+        "schema": "autooptlib.algorithm",
+        "schema_version": 2
+      }
+    },
+    {
+      "main_algorithm_number": 3,
+      "suite": "bbob",
+      "function_id": 17,
+      "design_seed": 20260733,
+      "artifact_sha256": "468a36d617d6238dc57aa6db71b20de92b3cd83d4eca1f99f3ff03996c86a4e4",
+      "algorithm": {
+        "configuration": {
+          "boundary_handling": "resample",
+          "crossover_rate": 1.0,
+          "mutation_rate": 1.0,
+          "offspring_size": 18,
+          "population_size": 39
+        },
+        "execution_semantics": "stream_graph_v2",
+        "pathways": [
+          {
+            "archive": [],
+            "choose": "choose_random",
+            "choose_parameter": null,
+            "search": [
+              {
+                "choose": "choose_random",
+                "choose_parameter": null,
+                "primary": "search_cma",
+                "primary_parameter": null,
+                "secondary": null,
+                "secondary_parameter": null,
+                "termination": [
+                  0.05,
+                  10.0
+                ]
+              }
+            ],
+            "update": "update_simulated_annealing",
+            "update_parameter": [
+              0.8567706689267958
+            ]
+          }
+        ],
+        "schema": "autooptlib.algorithm",
+        "schema_version": 2
+      }
+    },
+    {
+      "main_algorithm_number": 4,
+      "suite": "pbo",
+      "function_id": 2,
+      "design_seed": 20260731,
+      "artifact_sha256": "18ba50e608cbc1034e696cdc2d6b70bc1d497d949a7aec67237ecc7322b989cf",
+      "algorithm": {
+        "configuration": {
+          "boundary_handling": "clip",
+          "crossover_rate": 1.0,
+          "mutation_rate": 1.0,
+          "offspring_size": 1,
+          "population_size": 58
+        },
+        "execution_semantics": "stream_graph_v2",
+        "pathways": [
+          {
+            "archive": [],
+            "choose": null,
+            "choose_parameter": null,
+            "search": [
+              {
+                "choose": null,
+                "choose_parameter": null,
+                "primary": "search_bit_one",
+                "primary_parameter": null,
+                "secondary": null,
+                "secondary_parameter": null,
+                "termination": [
+                  0.05,
+                  10.0
+                ]
+              }
+            ],
+            "update": "update_greedy",
+            "update_parameter": null
+          }
+        ],
+        "schema": "autooptlib.algorithm",
+        "schema_version": 2
+      }
+    },
+    {
+      "main_algorithm_number": 5,
+      "suite": "pbo",
+      "function_id": 14,
+      "design_seed": 20260731,
+      "artifact_sha256": "6a965963c43594304e68fd7ad4541d38208c7b89d42fbc6679cba587f7ea7248",
+      "algorithm": {
+        "configuration": {
+          "boundary_handling": "clip",
+          "crossover_rate": 1.0,
+          "mutation_rate": 1.0,
+          "offspring_size": 66,
+          "population_size": 100
+        },
+        "execution_semantics": "stream_graph_v2",
+        "pathways": [
+          {
+            "archive": [],
+            "choose": null,
+            "choose_parameter": null,
+            "search": [
+              {
+                "choose": null,
+                "choose_parameter": null,
+                "primary": "search_reset_rand",
+                "primary_parameter": [
+                  0.14192797244964434
+                ],
+                "secondary": null,
+                "secondary_parameter": null,
+                "termination": [
+                  0.05,
+                  10.0
+                ]
+              }
+            ],
+            "update": "update_fastga_plus",
+            "update_parameter": null
+          }
+        ],
+        "schema": "autooptlib.algorithm",
+        "schema_version": 2
+      }
+    },
+    {
+      "main_algorithm_number": 6,
+      "suite": "pbo",
+      "function_id": 20,
+      "design_seed": 20260731,
+      "artifact_sha256": "4ece7cbb0b8919a9f7aa304eb0b07787cfe42262b62c9d33f59908cabf18f762",
+      "algorithm": {
+        "configuration": {
+          "boundary_handling": "clip",
+          "crossover_rate": 1.0,
+          "mutation_rate": 1.0,
+          "offspring_size": 1,
+          "population_size": 4
+        },
+        "execution_semantics": "stream_graph_v2",
+        "pathways": [
+          {
+            "archive": [],
+            "choose": "choose_stochastic_tournament",
+            "choose_parameter": null,
+            "search": [
+              {
+                "choose": "choose_stochastic_tournament",
+                "choose_parameter": null,
+                "primary": "search_fastga_bit_one",
+                "primary_parameter": null,
+                "secondary": null,
+                "secondary_parameter": null,
+                "termination": [
+                  0.05,
+                  10.0
+                ]
+              }
+            ],
+            "update": "update_ssga_fastga_worst",
+            "update_parameter": null
+          }
+        ],
+        "schema": "autooptlib.algorithm",
+        "schema_version": 2
+      }
+    }
+  ]
+}

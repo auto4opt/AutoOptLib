@@ -1,0 +1,1597 @@
+{
+  "bbob": {
+    "function_scores": [
+      {
+        "function_id": 1,
+        "scores": {
+          "BIPOP-CMA-ES": {
+            "mean_of_dimension_medians": 1.34e-14,
+            "standard_deviation_of_dimension_medians": 1.08e-14
+          },
+          "SHADE": {
+            "mean_of_dimension_medians": 2.06e-12,
+            "standard_deviation_of_dimension_medians": 3.53e-12
+          },
+          "PSO": {
+            "mean_of_dimension_medians": 1.9,
+            "standard_deviation_of_dimension_medians": 0.533
+          },
+          "Sparkle": {
+            "mean_of_dimension_medians": 0.0,
+            "standard_deviation_of_dimension_medians": 0.0
+          },
+          "ParadisEO": {
+            "mean_of_dimension_medians": 0.0,
+            "standard_deviation_of_dimension_medians": 0.0
+          },
+          "Random Design": {
+            "mean_of_dimension_medians": 0.0,
+            "standard_deviation_of_dimension_medians": 0.0
+          },
+          "AutoOptLib": {
+            "mean_of_dimension_medians": 2.06e-15,
+            "standard_deviation_of_dimension_medians": 3.56e-15
+          }
+        }
+      },
+      {
+        "function_id": 2,
+        "scores": {
+          "BIPOP-CMA-ES": {
+            "mean_of_dimension_medians": 0.0142,
+            "standard_deviation_of_dimension_medians": 0.0245
+          },
+          "SHADE": {
+            "mean_of_dimension_medians": 3.41e-08,
+            "standard_deviation_of_dimension_medians": 5.91e-08
+          },
+          "PSO": {
+            "mean_of_dimension_medians": 6.08,
+            "standard_deviation_of_dimension_medians": 0.763
+          },
+          "Sparkle": {
+            "mean_of_dimension_medians": 1.03e-15,
+            "standard_deviation_of_dimension_medians": 1.78e-15
+          },
+          "ParadisEO": {
+            "mean_of_dimension_medians": 2.06e-15,
+            "standard_deviation_of_dimension_medians": 3.56e-15
+          },
+          "Random Design": {
+            "mean_of_dimension_medians": 2.88e-14,
+            "standard_deviation_of_dimension_medians": 4.99e-14
+          },
+          "AutoOptLib": {
+            "mean_of_dimension_medians": 0.0,
+            "standard_deviation_of_dimension_medians": 0.0
+          }
+        }
+      },
+      {
+        "function_id": 3,
+        "scores": {
+          "BIPOP-CMA-ES": {
+            "mean_of_dimension_medians": 1.28,
+            "standard_deviation_of_dimension_medians": 0.363
+          },
+          "SHADE": {
+            "mean_of_dimension_medians": 1.16,
+            "standard_deviation_of_dimension_medians": 0.278
+          },
+          "PSO": {
+            "mean_of_dimension_medians": 2.73,
+            "standard_deviation_of_dimension_medians": 0.47
+          },
+          "Sparkle": {
+            "mean_of_dimension_medians": 0.968,
+            "standard_deviation_of_dimension_medians": 0.5
+          },
+          "ParadisEO": {
+            "mean_of_dimension_medians": 0.989,
+            "standard_deviation_of_dimension_medians": 0.521
+          },
+          "Random Design": {
+            "mean_of_dimension_medians": 0.556,
+            "standard_deviation_of_dimension_medians": 0.668
+          },
+          "AutoOptLib": {
+            "mean_of_dimension_medians": 0.14,
+            "standard_deviation_of_dimension_medians": 0.158
+          }
+        }
+      },
+      {
+        "function_id": 4,
+        "scores": {
+          "BIPOP-CMA-ES": {
+            "mean_of_dimension_medians": 1.45,
+            "standard_deviation_of_dimension_medians": 0.328
+          },
+          "SHADE": {
+            "mean_of_dimension_medians": 1.3,
+            "standard_deviation_of_dimension_medians": 0.311
+          },
+          "PSO": {
+            "mean_of_dimension_medians": 2.8,
+            "standard_deviation_of_dimension_medians": 0.434
+          },
+          "Sparkle": {
+            "mean_of_dimension_medians": 1.13,
+            "standard_deviation_of_dimension_medians": 0.519
+          },
+          "ParadisEO": {
+            "mean_of_dimension_medians": 1.06,
+            "standard_deviation_of_dimension_medians": 0.578
+          },
+          "Random Design": {
+            "mean_of_dimension_medians": 0.641,
+            "standard_deviation_of_dimension_medians": 0.486
+          },
+          "AutoOptLib": {
+            "mean_of_dimension_medians": 0.326,
+            "standard_deviation_of_dimension_medians": 0.0192
+          }
+        }
+      },
+      {
+        "function_id": 5,
+        "scores": {
+          "BIPOP-CMA-ES": {
+            "mean_of_dimension_medians": 7.2e-15,
+            "standard_deviation_of_dimension_medians": 6.42e-15
+          },
+          "SHADE": {
+            "mean_of_dimension_medians": 0.0,
+            "standard_deviation_of_dimension_medians": 0.0
+          },
+          "PSO": {
+            "mean_of_dimension_medians": 1.84,
+            "standard_deviation_of_dimension_medians": 0.662
+          },
+          "Sparkle": {
+            "mean_of_dimension_medians": 0.0,
+            "standard_deviation_of_dimension_medians": 0.0
+          },
+          "ParadisEO": {
+            "mean_of_dimension_medians": 0.0,
+            "standard_deviation_of_dimension_medians": 0.0
+          },
+          "Random Design": {
+            "mean_of_dimension_medians": 0.0,
+            "standard_deviation_of_dimension_medians": 0.0
+          },
+          "AutoOptLib": {
+            "mean_of_dimension_medians": 0.0,
+            "standard_deviation_of_dimension_medians": 0.0
+          }
+        }
+      },
+      {
+        "function_id": 6,
+        "scores": {
+          "BIPOP-CMA-ES": {
+            "mean_of_dimension_medians": 6.09e-13,
+            "standard_deviation_of_dimension_medians": 4.96e-13
+          },
+          "SHADE": {
+            "mean_of_dimension_medians": 0.0375,
+            "standard_deviation_of_dimension_medians": 0.0648
+          },
+          "PSO": {
+            "mean_of_dimension_medians": 4.25,
+            "standard_deviation_of_dimension_medians": 1.69
+          },
+          "Sparkle": {
+            "mean_of_dimension_medians": 0.00112,
+            "standard_deviation_of_dimension_medians": 0.00193
+          },
+          "ParadisEO": {
+            "mean_of_dimension_medians": 0.00578,
+            "standard_deviation_of_dimension_medians": 0.01
+          },
+          "Random Design": {
+            "mean_of_dimension_medians": 0.0648,
+            "standard_deviation_of_dimension_medians": 0.0978
+          },
+          "AutoOptLib": {
+            "mean_of_dimension_medians": 0.0184,
+            "standard_deviation_of_dimension_medians": 0.0304
+          }
+        }
+      },
+      {
+        "function_id": 7,
+        "scores": {
+          "BIPOP-CMA-ES": {
+            "mean_of_dimension_medians": 0.295,
+            "standard_deviation_of_dimension_medians": 0.407
+          },
+          "SHADE": {
+            "mean_of_dimension_medians": 0.511,
+            "standard_deviation_of_dimension_medians": 0.609
+          },
+          "PSO": {
+            "mean_of_dimension_medians": 2.55,
+            "standard_deviation_of_dimension_medians": 0.626
+          },
+          "Sparkle": {
+            "mean_of_dimension_medians": 0.267,
+            "standard_deviation_of_dimension_medians": 0.462
+          },
+          "ParadisEO": {
+            "mean_of_dimension_medians": 0.372,
+            "standard_deviation_of_dimension_medians": 0.558
+          },
+          "Random Design": {
+            "mean_of_dimension_medians": 0.293,
+            "standard_deviation_of_dimension_medians": 0.276
+          },
+          "AutoOptLib": {
+            "mean_of_dimension_medians": 0.243,
+            "standard_deviation_of_dimension_medians": 0.322
+          }
+        }
+      },
+      {
+        "function_id": 8,
+        "scores": {
+          "BIPOP-CMA-ES": {
+            "mean_of_dimension_medians": 0.347,
+            "standard_deviation_of_dimension_medians": 0.602
+          },
+          "SHADE": {
+            "mean_of_dimension_medians": 0.805,
+            "standard_deviation_of_dimension_medians": 0.623
+          },
+          "PSO": {
+            "mean_of_dimension_medians": 4.67,
+            "standard_deviation_of_dimension_medians": 0.757
+          },
+          "Sparkle": {
+            "mean_of_dimension_medians": 1.27,
+            "standard_deviation_of_dimension_medians": 0.542
+          },
+          "ParadisEO": {
+            "mean_of_dimension_medians": 0.864,
+            "standard_deviation_of_dimension_medians": 0.792
+          },
+          "Random Design": {
+            "mean_of_dimension_medians": 0.452,
+            "standard_deviation_of_dimension_medians": 0.662
+          },
+          "AutoOptLib": {
+            "mean_of_dimension_medians": 0.414,
+            "standard_deviation_of_dimension_medians": 0.661
+          }
+        }
+      },
+      {
+        "function_id": 9,
+        "scores": {
+          "BIPOP-CMA-ES": {
+            "mean_of_dimension_medians": 0.347,
+            "standard_deviation_of_dimension_medians": 0.601
+          },
+          "SHADE": {
+            "mean_of_dimension_medians": 0.912,
+            "standard_deviation_of_dimension_medians": 0.648
+          },
+          "PSO": {
+            "mean_of_dimension_medians": 4.22,
+            "standard_deviation_of_dimension_medians": 0.623
+          },
+          "Sparkle": {
+            "mean_of_dimension_medians": 1.21,
+            "standard_deviation_of_dimension_medians": 0.384
+          },
+          "ParadisEO": {
+            "mean_of_dimension_medians": 0.976,
+            "standard_deviation_of_dimension_medians": 0.749
+          },
+          "Random Design": {
+            "mean_of_dimension_medians": 0.527,
+            "standard_deviation_of_dimension_medians": 0.634
+          },
+          "AutoOptLib": {
+            "mean_of_dimension_medians": 0.473,
+            "standard_deviation_of_dimension_medians": 0.658
+          }
+        }
+      },
+      {
+        "function_id": 10,
+        "scores": {
+          "BIPOP-CMA-ES": {
+            "mean_of_dimension_medians": 0.369,
+            "standard_deviation_of_dimension_medians": 0.638
+          },
+          "SHADE": {
+            "mean_of_dimension_medians": 1.85,
+            "standard_deviation_of_dimension_medians": 1.66
+          },
+          "PSO": {
+            "mean_of_dimension_medians": 5.92,
+            "standard_deviation_of_dimension_medians": 0.779
+          },
+          "Sparkle": {
+            "mean_of_dimension_medians": 2.12,
+            "standard_deviation_of_dimension_medians": 2.03
+          },
+          "ParadisEO": {
+            "mean_of_dimension_medians": 1.98,
+            "standard_deviation_of_dimension_medians": 1.81
+          },
+          "Random Design": {
+            "mean_of_dimension_medians": 2.59,
+            "standard_deviation_of_dimension_medians": 1.73
+          },
+          "AutoOptLib": {
+            "mean_of_dimension_medians": 1.96,
+            "standard_deviation_of_dimension_medians": 1.82
+          }
+        }
+      },
+      {
+        "function_id": 11,
+        "scores": {
+          "BIPOP-CMA-ES": {
+            "mean_of_dimension_medians": 7.78e-09,
+            "standard_deviation_of_dimension_medians": 1.35e-08
+          },
+          "SHADE": {
+            "mean_of_dimension_medians": 0.521,
+            "standard_deviation_of_dimension_medians": 0.641
+          },
+          "PSO": {
+            "mean_of_dimension_medians": 2.61,
+            "standard_deviation_of_dimension_medians": 0.287
+          },
+          "Sparkle": {
+            "mean_of_dimension_medians": 0.65,
+            "standard_deviation_of_dimension_medians": 0.899
+          },
+          "ParadisEO": {
+            "mean_of_dimension_medians": 0.632,
+            "standard_deviation_of_dimension_medians": 0.996
+          },
+          "Random Design": {
+            "mean_of_dimension_medians": 1.14,
+            "standard_deviation_of_dimension_medians": 0.932
+          },
+          "AutoOptLib": {
+            "mean_of_dimension_medians": 0.631,
+            "standard_deviation_of_dimension_medians": 0.735
+          }
+        }
+      },
+      {
+        "function_id": 12,
+        "scores": {
+          "BIPOP-CMA-ES": {
+            "mean_of_dimension_medians": 9.34e-08,
+            "standard_deviation_of_dimension_medians": 1.22e-07
+          },
+          "SHADE": {
+            "mean_of_dimension_medians": 0.184,
+            "standard_deviation_of_dimension_medians": 0.138
+          },
+          "PSO": {
+            "mean_of_dimension_medians": 8.02,
+            "standard_deviation_of_dimension_medians": 0.663
+          },
+          "Sparkle": {
+            "mean_of_dimension_medians": 0.408,
+            "standard_deviation_of_dimension_medians": 0.226
+          },
+          "ParadisEO": {
+            "mean_of_dimension_medians": 0.406,
+            "standard_deviation_of_dimension_medians": 0.259
+          },
+          "Random Design": {
+            "mean_of_dimension_medians": 0.373,
+            "standard_deviation_of_dimension_medians": 0.0997
+          },
+          "AutoOptLib": {
+            "mean_of_dimension_medians": 0.295,
+            "standard_deviation_of_dimension_medians": 0.108
+          }
+        }
+      },
+      {
+        "function_id": 13,
+        "scores": {
+          "BIPOP-CMA-ES": {
+            "mean_of_dimension_medians": 0.025,
+            "standard_deviation_of_dimension_medians": 0.0432
+          },
+          "SHADE": {
+            "mean_of_dimension_medians": 0.213,
+            "standard_deviation_of_dimension_medians": 0.205
+          },
+          "PSO": {
+            "mean_of_dimension_medians": 3.2,
+            "standard_deviation_of_dimension_medians": 0.29
+          },
+          "Sparkle": {
+            "mean_of_dimension_medians": 0.331,
+            "standard_deviation_of_dimension_medians": 0.153
+          },
+          "ParadisEO": {
+            "mean_of_dimension_medians": 0.361,
+            "standard_deviation_of_dimension_medians": 0.0865
+          },
+          "Random Design": {
+            "mean_of_dimension_medians": 0.34,
+            "standard_deviation_of_dimension_medians": 0.241
+          },
+          "AutoOptLib": {
+            "mean_of_dimension_medians": 0.297,
+            "standard_deviation_of_dimension_medians": 0.0765
+          }
+        }
+      },
+      {
+        "function_id": 14,
+        "scores": {
+          "BIPOP-CMA-ES": {
+            "mean_of_dimension_medians": 8.91e-09,
+            "standard_deviation_of_dimension_medians": 1.54e-08
+          },
+          "SHADE": {
+            "mean_of_dimension_medians": 4.46e-05,
+            "standard_deviation_of_dimension_medians": 5.52e-05
+          },
+          "PSO": {
+            "mean_of_dimension_medians": 1.44,
+            "standard_deviation_of_dimension_medians": 0.406
+          },
+          "Sparkle": {
+            "mean_of_dimension_medians": 0.00019,
+            "standard_deviation_of_dimension_medians": 0.000193
+          },
+          "ParadisEO": {
+            "mean_of_dimension_medians": 0.000102,
+            "standard_deviation_of_dimension_medians": 0.000119
+          },
+          "Random Design": {
+            "mean_of_dimension_medians": 0.000263,
+            "standard_deviation_of_dimension_medians": 0.000161
+          },
+          "AutoOptLib": {
+            "mean_of_dimension_medians": 0.000276,
+            "standard_deviation_of_dimension_medians": 6.4e-05
+          }
+        }
+      },
+      {
+        "function_id": 15,
+        "scores": {
+          "BIPOP-CMA-ES": {
+            "mean_of_dimension_medians": 1.19,
+            "standard_deviation_of_dimension_medians": 0.349
+          },
+          "SHADE": {
+            "mean_of_dimension_medians": 1.68,
+            "standard_deviation_of_dimension_medians": 0.437
+          },
+          "PSO": {
+            "mean_of_dimension_medians": 2.72,
+            "standard_deviation_of_dimension_medians": 0.479
+          },
+          "Sparkle": {
+            "mean_of_dimension_medians": 1.61,
+            "standard_deviation_of_dimension_medians": 0.601
+          },
+          "ParadisEO": {
+            "mean_of_dimension_medians": 1.55,
+            "standard_deviation_of_dimension_medians": 0.492
+          },
+          "Random Design": {
+            "mean_of_dimension_medians": 1.48,
+            "standard_deviation_of_dimension_medians": 0.248
+          },
+          "AutoOptLib": {
+            "mean_of_dimension_medians": 1.4,
+            "standard_deviation_of_dimension_medians": 0.55
+          }
+        }
+      },
+      {
+        "function_id": 16,
+        "scores": {
+          "BIPOP-CMA-ES": {
+            "mean_of_dimension_medians": 0.217,
+            "standard_deviation_of_dimension_medians": 0.123
+          },
+          "SHADE": {
+            "mean_of_dimension_medians": 0.967,
+            "standard_deviation_of_dimension_medians": 0.242
+          },
+          "PSO": {
+            "mean_of_dimension_medians": 1.41,
+            "standard_deviation_of_dimension_medians": 0.191
+          },
+          "Sparkle": {
+            "mean_of_dimension_medians": 0.433,
+            "standard_deviation_of_dimension_medians": 0.345
+          },
+          "ParadisEO": {
+            "mean_of_dimension_medians": 0.314,
+            "standard_deviation_of_dimension_medians": 0.266
+          },
+          "Random Design": {
+            "mean_of_dimension_medians": 0.231,
+            "standard_deviation_of_dimension_medians": 0.109
+          },
+          "AutoOptLib": {
+            "mean_of_dimension_medians": 0.427,
+            "standard_deviation_of_dimension_medians": 0.331
+          }
+        }
+      },
+      {
+        "function_id": 17,
+        "scores": {
+          "BIPOP-CMA-ES": {
+            "mean_of_dimension_medians": 0.000514,
+            "standard_deviation_of_dimension_medians": 0.000272
+          },
+          "SHADE": {
+            "mean_of_dimension_medians": 0.0141,
+            "standard_deviation_of_dimension_medians": 0.0219
+          },
+          "PSO": {
+            "mean_of_dimension_medians": 1.06,
+            "standard_deviation_of_dimension_medians": 0.171
+          },
+          "Sparkle": {
+            "mean_of_dimension_medians": 0.00297,
+            "standard_deviation_of_dimension_medians": 0.00497
+          },
+          "ParadisEO": {
+            "mean_of_dimension_medians": 0.00361,
+            "standard_deviation_of_dimension_medians": 0.00607
+          },
+          "Random Design": {
+            "mean_of_dimension_medians": 1.75e-05,
+            "standard_deviation_of_dimension_medians": 1.23e-05
+          },
+          "AutoOptLib": {
+            "mean_of_dimension_medians": 6.73e-05,
+            "standard_deviation_of_dimension_medians": 8.96e-05
+          }
+        }
+      },
+      {
+        "function_id": 18,
+        "scores": {
+          "BIPOP-CMA-ES": {
+            "mean_of_dimension_medians": 0.0216,
+            "standard_deviation_of_dimension_medians": 0.015
+          },
+          "SHADE": {
+            "mean_of_dimension_medians": 0.083,
+            "standard_deviation_of_dimension_medians": 0.114
+          },
+          "PSO": {
+            "mean_of_dimension_medians": 1.61,
+            "standard_deviation_of_dimension_medians": 0.165
+          },
+          "Sparkle": {
+            "mean_of_dimension_medians": 0.0317,
+            "standard_deviation_of_dimension_medians": 0.0426
+          },
+          "ParadisEO": {
+            "mean_of_dimension_medians": 0.0552,
+            "standard_deviation_of_dimension_medians": 0.074
+          },
+          "Random Design": {
+            "mean_of_dimension_medians": 0.02,
+            "standard_deviation_of_dimension_medians": 0.0233
+          },
+          "AutoOptLib": {
+            "mean_of_dimension_medians": 0.0203,
+            "standard_deviation_of_dimension_medians": 0.0184
+          }
+        }
+      },
+      {
+        "function_id": 19,
+        "scores": {
+          "BIPOP-CMA-ES": {
+            "mean_of_dimension_medians": 0.317,
+            "standard_deviation_of_dimension_medians": 0.0529
+          },
+          "SHADE": {
+            "mean_of_dimension_medians": 0.673,
+            "standard_deviation_of_dimension_medians": 0.11
+          },
+          "PSO": {
+            "mean_of_dimension_medians": 1.04,
+            "standard_deviation_of_dimension_medians": 0.109
+          },
+          "Sparkle": {
+            "mean_of_dimension_medians": 0.298,
+            "standard_deviation_of_dimension_medians": 0.175
+          },
+          "ParadisEO": {
+            "mean_of_dimension_medians": 0.372,
+            "standard_deviation_of_dimension_medians": 0.203
+          },
+          "Random Design": {
+            "mean_of_dimension_medians": 0.328,
+            "standard_deviation_of_dimension_medians": 0.202
+          },
+          "AutoOptLib": {
+            "mean_of_dimension_medians": 0.266,
+            "standard_deviation_of_dimension_medians": 0.154
+          }
+        }
+      },
+      {
+        "function_id": 20,
+        "scores": {
+          "BIPOP-CMA-ES": {
+            "mean_of_dimension_medians": 0.412,
+            "standard_deviation_of_dimension_medians": 0.0345
+          },
+          "SHADE": {
+            "mean_of_dimension_medians": 0.383,
+            "standard_deviation_of_dimension_medians": 0.0294
+          },
+          "PSO": {
+            "mean_of_dimension_medians": 4.14,
+            "standard_deviation_of_dimension_medians": 0.754
+          },
+          "Sparkle": {
+            "mean_of_dimension_medians": 0.25,
+            "standard_deviation_of_dimension_medians": 0.0741
+          },
+          "ParadisEO": {
+            "mean_of_dimension_medians": 0.215,
+            "standard_deviation_of_dimension_medians": 0.0633
+          },
+          "Random Design": {
+            "mean_of_dimension_medians": 0.266,
+            "standard_deviation_of_dimension_medians": 0.0649
+          },
+          "AutoOptLib": {
+            "mean_of_dimension_medians": 0.234,
+            "standard_deviation_of_dimension_medians": 0.0504
+          }
+        }
+      },
+      {
+        "function_id": 21,
+        "scores": {
+          "BIPOP-CMA-ES": {
+            "mean_of_dimension_medians": 0.441,
+            "standard_deviation_of_dimension_medians": 0.0301
+          },
+          "SHADE": {
+            "mean_of_dimension_medians": 0.415,
+            "standard_deviation_of_dimension_medians": 0.112
+          },
+          "PSO": {
+            "mean_of_dimension_medians": 1.81,
+            "standard_deviation_of_dimension_medians": 0.148
+          },
+          "Sparkle": {
+            "mean_of_dimension_medians": 0.394,
+            "standard_deviation_of_dimension_medians": 0.121
+          },
+          "ParadisEO": {
+            "mean_of_dimension_medians": 0.447,
+            "standard_deviation_of_dimension_medians": 0.0947
+          },
+          "Random Design": {
+            "mean_of_dimension_medians": 0.444,
+            "standard_deviation_of_dimension_medians": 0.0811
+          },
+          "AutoOptLib": {
+            "mean_of_dimension_medians": 0.367,
+            "standard_deviation_of_dimension_medians": 0.0929
+          }
+        }
+      },
+      {
+        "function_id": 22,
+        "scores": {
+          "BIPOP-CMA-ES": {
+            "mean_of_dimension_medians": 0.506,
+            "standard_deviation_of_dimension_medians": 0.044
+          },
+          "SHADE": {
+            "mean_of_dimension_medians": 0.679,
+            "standard_deviation_of_dimension_medians": 0.18
+          },
+          "PSO": {
+            "mean_of_dimension_medians": 1.84,
+            "standard_deviation_of_dimension_medians": 0.115
+          },
+          "Sparkle": {
+            "mean_of_dimension_medians": 0.69,
+            "standard_deviation_of_dimension_medians": 0.191
+          },
+          "ParadisEO": {
+            "mean_of_dimension_medians": 0.988,
+            "standard_deviation_of_dimension_medians": 0.205
+          },
+          "Random Design": {
+            "mean_of_dimension_medians": 0.473,
+            "standard_deviation_of_dimension_medians": 0.00221
+          },
+          "AutoOptLib": {
+            "mean_of_dimension_medians": 0.475,
+            "standard_deviation_of_dimension_medians": 0.00561
+          }
+        }
+      },
+      {
+        "function_id": 23,
+        "scores": {
+          "BIPOP-CMA-ES": {
+            "mean_of_dimension_medians": 0.531,
+            "standard_deviation_of_dimension_medians": 0.136
+          },
+          "SHADE": {
+            "mean_of_dimension_medians": 0.478,
+            "standard_deviation_of_dimension_medians": 0.0625
+          },
+          "PSO": {
+            "mean_of_dimension_medians": 0.616,
+            "standard_deviation_of_dimension_medians": 0.119
+          },
+          "Sparkle": {
+            "mean_of_dimension_medians": 0.172,
+            "standard_deviation_of_dimension_medians": 0.0536
+          },
+          "ParadisEO": {
+            "mean_of_dimension_medians": 0.152,
+            "standard_deviation_of_dimension_medians": 0.0488
+          },
+          "Random Design": {
+            "mean_of_dimension_medians": 0.15,
+            "standard_deviation_of_dimension_medians": 0.0336
+          },
+          "AutoOptLib": {
+            "mean_of_dimension_medians": 0.171,
+            "standard_deviation_of_dimension_medians": 0.0743
+          }
+        }
+      },
+      {
+        "function_id": 24,
+        "scores": {
+          "BIPOP-CMA-ES": {
+            "mean_of_dimension_medians": 1.69,
+            "standard_deviation_of_dimension_medians": 0.369
+          },
+          "SHADE": {
+            "mean_of_dimension_medians": 1.96,
+            "standard_deviation_of_dimension_medians": 0.328
+          },
+          "PSO": {
+            "mean_of_dimension_medians": 2.53,
+            "standard_deviation_of_dimension_medians": 0.403
+          },
+          "Sparkle": {
+            "mean_of_dimension_medians": 1.82,
+            "standard_deviation_of_dimension_medians": 0.424
+          },
+          "ParadisEO": {
+            "mean_of_dimension_medians": 1.79,
+            "standard_deviation_of_dimension_medians": 0.408
+          },
+          "Random Design": {
+            "mean_of_dimension_medians": 1.77,
+            "standard_deviation_of_dimension_medians": 0.462
+          },
+          "AutoOptLib": {
+            "mean_of_dimension_medians": 1.7,
+            "standard_deviation_of_dimension_medians": 0.411
+          }
+        }
+      }
+    ],
+    "first_or_tied": {
+      "BIPOP-CMA-ES": 13,
+      "SHADE": 1,
+      "PSO": 0,
+      "Sparkle": 3,
+      "ParadisEO": 4,
+      "Random Design": 7,
+      "AutoOptLib": 8
+    },
+    "holm_adjusted_wilcoxon_vs_autooptlib": {
+      "BIPOP-CMA-ES": "no_significant_difference",
+      "SHADE": "autooptlib_better",
+      "PSO": "autooptlib_better",
+      "Sparkle": "autooptlib_better",
+      "ParadisEO": "autooptlib_better",
+      "Random Design": "autooptlib_better",
+      "AutoOptLib": null
+    }
+  },
+  "pbo": {
+    "function_scores": [
+      {
+        "function_id": 1,
+        "scores": {
+          "GA": {
+            "mean_of_dimension_medians": 0.143,
+            "standard_deviation_of_dimension_medians": 0.0791
+          },
+          "ILS": {
+            "mean_of_dimension_medians": 0.0,
+            "standard_deviation_of_dimension_medians": 0.0
+          },
+          "SA": {
+            "mean_of_dimension_medians": 0.317,
+            "standard_deviation_of_dimension_medians": 0.0451
+          },
+          "Sparkle": {
+            "mean_of_dimension_medians": 0.0,
+            "standard_deviation_of_dimension_medians": 0.0
+          },
+          "ParadisEO": {
+            "mean_of_dimension_medians": 0.0,
+            "standard_deviation_of_dimension_medians": 0.0
+          },
+          "Random Design": {
+            "mean_of_dimension_medians": 0.0,
+            "standard_deviation_of_dimension_medians": 0.0
+          },
+          "AutoOptLib": {
+            "mean_of_dimension_medians": 0.0,
+            "standard_deviation_of_dimension_medians": 0.0
+          }
+        }
+      },
+      {
+        "function_id": 2,
+        "scores": {
+          "GA": {
+            "mean_of_dimension_medians": 0.719,
+            "standard_deviation_of_dimension_medians": 0.161
+          },
+          "ILS": {
+            "mean_of_dimension_medians": 0.0,
+            "standard_deviation_of_dimension_medians": 0.0
+          },
+          "SA": {
+            "mean_of_dimension_medians": 0.909,
+            "standard_deviation_of_dimension_medians": 0.0595
+          },
+          "Sparkle": {
+            "mean_of_dimension_medians": 0.0271,
+            "standard_deviation_of_dimension_medians": 0.0469
+          },
+          "ParadisEO": {
+            "mean_of_dimension_medians": 0.0433,
+            "standard_deviation_of_dimension_medians": 0.0751
+          },
+          "Random Design": {
+            "mean_of_dimension_medians": 0.0225,
+            "standard_deviation_of_dimension_medians": 0.039
+          },
+          "AutoOptLib": {
+            "mean_of_dimension_medians": 0.0,
+            "standard_deviation_of_dimension_medians": 0.0
+          }
+        }
+      },
+      {
+        "function_id": 3,
+        "scores": {
+          "GA": {
+            "mean_of_dimension_medians": 0.117,
+            "standard_deviation_of_dimension_medians": 0.073
+          },
+          "ILS": {
+            "mean_of_dimension_medians": 0.0,
+            "standard_deviation_of_dimension_medians": 0.0
+          },
+          "SA": {
+            "mean_of_dimension_medians": 0.214,
+            "standard_deviation_of_dimension_medians": 0.107
+          },
+          "Sparkle": {
+            "mean_of_dimension_medians": 0.0,
+            "standard_deviation_of_dimension_medians": 0.0
+          },
+          "ParadisEO": {
+            "mean_of_dimension_medians": 0.0,
+            "standard_deviation_of_dimension_medians": 0.0
+          },
+          "Random Design": {
+            "mean_of_dimension_medians": 0.0,
+            "standard_deviation_of_dimension_medians": 0.0
+          },
+          "AutoOptLib": {
+            "mean_of_dimension_medians": 0.0,
+            "standard_deviation_of_dimension_medians": 0.0
+          }
+        }
+      },
+      {
+        "function_id": 4,
+        "scores": {
+          "GA": {
+            "mean_of_dimension_medians": 0.0579,
+            "standard_deviation_of_dimension_medians": 0.0601
+          },
+          "ILS": {
+            "mean_of_dimension_medians": 0.0,
+            "standard_deviation_of_dimension_medians": 0.0
+          },
+          "SA": {
+            "mean_of_dimension_medians": 0.258,
+            "standard_deviation_of_dimension_medians": 0.0575
+          },
+          "Sparkle": {
+            "mean_of_dimension_medians": 0.0,
+            "standard_deviation_of_dimension_medians": 0.0
+          },
+          "ParadisEO": {
+            "mean_of_dimension_medians": 0.0,
+            "standard_deviation_of_dimension_medians": 0.0
+          },
+          "Random Design": {
+            "mean_of_dimension_medians": 0.0,
+            "standard_deviation_of_dimension_medians": 0.0
+          },
+          "AutoOptLib": {
+            "mean_of_dimension_medians": 0.0,
+            "standard_deviation_of_dimension_medians": 0.0
+          }
+        }
+      },
+      {
+        "function_id": 5,
+        "scores": {
+          "GA": {
+            "mean_of_dimension_medians": 0.129,
+            "standard_deviation_of_dimension_medians": 0.0796
+          },
+          "ILS": {
+            "mean_of_dimension_medians": 0.0,
+            "standard_deviation_of_dimension_medians": 0.0
+          },
+          "SA": {
+            "mean_of_dimension_medians": 0.308,
+            "standard_deviation_of_dimension_medians": 0.0503
+          },
+          "Sparkle": {
+            "mean_of_dimension_medians": 0.0,
+            "standard_deviation_of_dimension_medians": 0.0
+          },
+          "ParadisEO": {
+            "mean_of_dimension_medians": 0.0,
+            "standard_deviation_of_dimension_medians": 0.0
+          },
+          "Random Design": {
+            "mean_of_dimension_medians": 0.0,
+            "standard_deviation_of_dimension_medians": 0.0
+          },
+          "AutoOptLib": {
+            "mean_of_dimension_medians": 0.0,
+            "standard_deviation_of_dimension_medians": 0.0
+          }
+        }
+      },
+      {
+        "function_id": 6,
+        "scores": {
+          "GA": {
+            "mean_of_dimension_medians": 0.0484,
+            "standard_deviation_of_dimension_medians": 0.0531
+          },
+          "ILS": {
+            "mean_of_dimension_medians": 0.00501,
+            "standard_deviation_of_dimension_medians": 0.00868
+          },
+          "SA": {
+            "mean_of_dimension_medians": 0.221,
+            "standard_deviation_of_dimension_medians": 0.0673
+          },
+          "Sparkle": {
+            "mean_of_dimension_medians": 0.0,
+            "standard_deviation_of_dimension_medians": 0.0
+          },
+          "ParadisEO": {
+            "mean_of_dimension_medians": 0.0,
+            "standard_deviation_of_dimension_medians": 0.0
+          },
+          "Random Design": {
+            "mean_of_dimension_medians": 0.0,
+            "standard_deviation_of_dimension_medians": 0.0
+          },
+          "AutoOptLib": {
+            "mean_of_dimension_medians": 0.0,
+            "standard_deviation_of_dimension_medians": 0.0
+          }
+        }
+      },
+      {
+        "function_id": 7,
+        "scores": {
+          "GA": {
+            "mean_of_dimension_medians": 0.279,
+            "standard_deviation_of_dimension_medians": 0.0735
+          },
+          "ILS": {
+            "mean_of_dimension_medians": 0.168,
+            "standard_deviation_of_dimension_medians": 0.0255
+          },
+          "SA": {
+            "mean_of_dimension_medians": 0.316,
+            "standard_deviation_of_dimension_medians": 0.0444
+          },
+          "Sparkle": {
+            "mean_of_dimension_medians": 0.108,
+            "standard_deviation_of_dimension_medians": 0.0364
+          },
+          "ParadisEO": {
+            "mean_of_dimension_medians": 0.101,
+            "standard_deviation_of_dimension_medians": 0.0379
+          },
+          "Random Design": {
+            "mean_of_dimension_medians": 0.0911,
+            "standard_deviation_of_dimension_medians": 0.0301
+          },
+          "AutoOptLib": {
+            "mean_of_dimension_medians": 0.0712,
+            "standard_deviation_of_dimension_medians": 0.0313
+          }
+        }
+      },
+      {
+        "function_id": 8,
+        "scores": {
+          "GA": {
+            "mean_of_dimension_medians": 0.141,
+            "standard_deviation_of_dimension_medians": 0.0791
+          },
+          "ILS": {
+            "mean_of_dimension_medians": 0.248,
+            "standard_deviation_of_dimension_medians": 0.0843
+          },
+          "SA": {
+            "mean_of_dimension_medians": 0.343,
+            "standard_deviation_of_dimension_medians": 0.045
+          },
+          "Sparkle": {
+            "mean_of_dimension_medians": 0.0,
+            "standard_deviation_of_dimension_medians": 0.0
+          },
+          "ParadisEO": {
+            "mean_of_dimension_medians": 0.0,
+            "standard_deviation_of_dimension_medians": 0.0
+          },
+          "Random Design": {
+            "mean_of_dimension_medians": 0.0,
+            "standard_deviation_of_dimension_medians": 0.0
+          },
+          "AutoOptLib": {
+            "mean_of_dimension_medians": 0.0,
+            "standard_deviation_of_dimension_medians": 0.0
+          }
+        }
+      },
+      {
+        "function_id": 9,
+        "scores": {
+          "GA": {
+            "mean_of_dimension_medians": 0.141,
+            "standard_deviation_of_dimension_medians": 0.0817
+          },
+          "ILS": {
+            "mean_of_dimension_medians": 0.248,
+            "standard_deviation_of_dimension_medians": 0.092
+          },
+          "SA": {
+            "mean_of_dimension_medians": 0.319,
+            "standard_deviation_of_dimension_medians": 0.0465
+          },
+          "Sparkle": {
+            "mean_of_dimension_medians": 0.0,
+            "standard_deviation_of_dimension_medians": 0.0
+          },
+          "ParadisEO": {
+            "mean_of_dimension_medians": 0.0,
+            "standard_deviation_of_dimension_medians": 0.0
+          },
+          "Random Design": {
+            "mean_of_dimension_medians": 0.0,
+            "standard_deviation_of_dimension_medians": 0.0
+          },
+          "AutoOptLib": {
+            "mean_of_dimension_medians": 0.0,
+            "standard_deviation_of_dimension_medians": 0.0
+          }
+        }
+      },
+      {
+        "function_id": 10,
+        "scores": {
+          "GA": {
+            "mean_of_dimension_medians": 0.146,
+            "standard_deviation_of_dimension_medians": 0.0797
+          },
+          "ILS": {
+            "mean_of_dimension_medians": 0.481,
+            "standard_deviation_of_dimension_medians": 0.0184
+          },
+          "SA": {
+            "mean_of_dimension_medians": 0.321,
+            "standard_deviation_of_dimension_medians": 0.0545
+          },
+          "Sparkle": {
+            "mean_of_dimension_medians": 0.0,
+            "standard_deviation_of_dimension_medians": 0.0
+          },
+          "ParadisEO": {
+            "mean_of_dimension_medians": 0.0,
+            "standard_deviation_of_dimension_medians": 0.0
+          },
+          "Random Design": {
+            "mean_of_dimension_medians": 0.0,
+            "standard_deviation_of_dimension_medians": 0.0
+          },
+          "AutoOptLib": {
+            "mean_of_dimension_medians": 0.0,
+            "standard_deviation_of_dimension_medians": 0.0
+          }
+        }
+      },
+      {
+        "function_id": 11,
+        "scores": {
+          "GA": {
+            "mean_of_dimension_medians": 0.428,
+            "standard_deviation_of_dimension_medians": 0.332
+          },
+          "ILS": {
+            "mean_of_dimension_medians": 0.0,
+            "standard_deviation_of_dimension_medians": 0.0
+          },
+          "SA": {
+            "mean_of_dimension_medians": 0.838,
+            "standard_deviation_of_dimension_medians": 0.114
+          },
+          "Sparkle": {
+            "mean_of_dimension_medians": 0.0,
+            "standard_deviation_of_dimension_medians": 0.0
+          },
+          "ParadisEO": {
+            "mean_of_dimension_medians": 0.0,
+            "standard_deviation_of_dimension_medians": 0.0
+          },
+          "Random Design": {
+            "mean_of_dimension_medians": 0.0,
+            "standard_deviation_of_dimension_medians": 0.0
+          },
+          "AutoOptLib": {
+            "mean_of_dimension_medians": 0.0,
+            "standard_deviation_of_dimension_medians": 0.0
+          }
+        }
+      },
+      {
+        "function_id": 12,
+        "scores": {
+          "GA": {
+            "mean_of_dimension_medians": 0.682,
+            "standard_deviation_of_dimension_medians": 0.184
+          },
+          "ILS": {
+            "mean_of_dimension_medians": 0.0,
+            "standard_deviation_of_dimension_medians": 0.0
+          },
+          "SA": {
+            "mean_of_dimension_medians": 0.91,
+            "standard_deviation_of_dimension_medians": 0.0598
+          },
+          "Sparkle": {
+            "mean_of_dimension_medians": 0.0037,
+            "standard_deviation_of_dimension_medians": 0.00642
+          },
+          "ParadisEO": {
+            "mean_of_dimension_medians": 0.0171,
+            "standard_deviation_of_dimension_medians": 0.0297
+          },
+          "Random Design": {
+            "mean_of_dimension_medians": 0.0,
+            "standard_deviation_of_dimension_medians": 0.0
+          },
+          "AutoOptLib": {
+            "mean_of_dimension_medians": 0.0,
+            "standard_deviation_of_dimension_medians": 0.0
+          }
+        }
+      },
+      {
+        "function_id": 13,
+        "scores": {
+          "GA": {
+            "mean_of_dimension_medians": 0.35,
+            "standard_deviation_of_dimension_medians": 0.322
+          },
+          "ILS": {
+            "mean_of_dimension_medians": 0.426,
+            "standard_deviation_of_dimension_medians": 0.408
+          },
+          "SA": {
+            "mean_of_dimension_medians": 0.712,
+            "standard_deviation_of_dimension_medians": 0.201
+          },
+          "Sparkle": {
+            "mean_of_dimension_medians": 0.0,
+            "standard_deviation_of_dimension_medians": 0.0
+          },
+          "ParadisEO": {
+            "mean_of_dimension_medians": 0.0,
+            "standard_deviation_of_dimension_medians": 0.0
+          },
+          "Random Design": {
+            "mean_of_dimension_medians": 0.0,
+            "standard_deviation_of_dimension_medians": 0.0
+          },
+          "AutoOptLib": {
+            "mean_of_dimension_medians": 0.0,
+            "standard_deviation_of_dimension_medians": 0.0
+          }
+        }
+      },
+      {
+        "function_id": 14,
+        "scores": {
+          "GA": {
+            "mean_of_dimension_medians": 0.769,
+            "standard_deviation_of_dimension_medians": 0.133
+          },
+          "ILS": {
+            "mean_of_dimension_medians": 0.934,
+            "standard_deviation_of_dimension_medians": 0.0729
+          },
+          "SA": {
+            "mean_of_dimension_medians": 0.924,
+            "standard_deviation_of_dimension_medians": 0.0561
+          },
+          "Sparkle": {
+            "mean_of_dimension_medians": 0.803,
+            "standard_deviation_of_dimension_medians": 0.139
+          },
+          "ParadisEO": {
+            "mean_of_dimension_medians": 0.798,
+            "standard_deviation_of_dimension_medians": 0.114
+          },
+          "Random Design": {
+            "mean_of_dimension_medians": 0.779,
+            "standard_deviation_of_dimension_medians": 0.117
+          },
+          "AutoOptLib": {
+            "mean_of_dimension_medians": 0.78,
+            "standard_deviation_of_dimension_medians": 0.119
+          }
+        }
+      },
+      {
+        "function_id": 15,
+        "scores": {
+          "GA": {
+            "mean_of_dimension_medians": 0.718,
+            "standard_deviation_of_dimension_medians": 0.154
+          },
+          "ILS": {
+            "mean_of_dimension_medians": 0.763,
+            "standard_deviation_of_dimension_medians": 0.249
+          },
+          "SA": {
+            "mean_of_dimension_medians": 0.922,
+            "standard_deviation_of_dimension_medians": 0.0532
+          },
+          "Sparkle": {
+            "mean_of_dimension_medians": 0.125,
+            "standard_deviation_of_dimension_medians": 0.176
+          },
+          "ParadisEO": {
+            "mean_of_dimension_medians": 0.0983,
+            "standard_deviation_of_dimension_medians": 0.163
+          },
+          "Random Design": {
+            "mean_of_dimension_medians": 0.0887,
+            "standard_deviation_of_dimension_medians": 0.154
+          },
+          "AutoOptLib": {
+            "mean_of_dimension_medians": 0.0663,
+            "standard_deviation_of_dimension_medians": 0.115
+          }
+        }
+      },
+      {
+        "function_id": 16,
+        "scores": {
+          "GA": {
+            "mean_of_dimension_medians": 0.723,
+            "standard_deviation_of_dimension_medians": 0.156
+          },
+          "ILS": {
+            "mean_of_dimension_medians": 0.876,
+            "standard_deviation_of_dimension_medians": 0.13
+          },
+          "SA": {
+            "mean_of_dimension_medians": 0.914,
+            "standard_deviation_of_dimension_medians": 0.0559
+          },
+          "Sparkle": {
+            "mean_of_dimension_medians": 0.243,
+            "standard_deviation_of_dimension_medians": 0.237
+          },
+          "ParadisEO": {
+            "mean_of_dimension_medians": 0.353,
+            "standard_deviation_of_dimension_medians": 0.139
+          },
+          "Random Design": {
+            "mean_of_dimension_medians": 0.206,
+            "standard_deviation_of_dimension_medians": 0.267
+          },
+          "AutoOptLib": {
+            "mean_of_dimension_medians": 0.125,
+            "standard_deviation_of_dimension_medians": 0.191
+          }
+        }
+      },
+      {
+        "function_id": 17,
+        "scores": {
+          "GA": {
+            "mean_of_dimension_medians": 0.76,
+            "standard_deviation_of_dimension_medians": 0.133
+          },
+          "ILS": {
+            "mean_of_dimension_medians": 0.977,
+            "standard_deviation_of_dimension_medians": 0.0156
+          },
+          "SA": {
+            "mean_of_dimension_medians": 0.921,
+            "standard_deviation_of_dimension_medians": 0.0545
+          },
+          "Sparkle": {
+            "mean_of_dimension_medians": 0.649,
+            "standard_deviation_of_dimension_medians": 0.129
+          },
+          "ParadisEO": {
+            "mean_of_dimension_medians": 0.643,
+            "standard_deviation_of_dimension_medians": 0.123
+          },
+          "Random Design": {
+            "mean_of_dimension_medians": 0.625,
+            "standard_deviation_of_dimension_medians": 0.192
+          },
+          "AutoOptLib": {
+            "mean_of_dimension_medians": 0.576,
+            "standard_deviation_of_dimension_medians": 0.154
+          }
+        }
+      },
+      {
+        "function_id": 18,
+        "scores": {
+          "GA": {
+            "mean_of_dimension_medians": -1.97,
+            "standard_deviation_of_dimension_medians": 0.377
+          },
+          "ILS": {
+            "mean_of_dimension_medians": -4.58,
+            "standard_deviation_of_dimension_medians": 0.0359
+          },
+          "SA": {
+            "mean_of_dimension_medians": -3.66,
+            "standard_deviation_of_dimension_medians": 0.947
+          },
+          "Sparkle": {
+            "mean_of_dimension_medians": -4.3,
+            "standard_deviation_of_dimension_medians": 0.0228
+          },
+          "ParadisEO": {
+            "mean_of_dimension_medians": -4.35,
+            "standard_deviation_of_dimension_medians": 0.0491
+          },
+          "Random Design": {
+            "mean_of_dimension_medians": -4.42,
+            "standard_deviation_of_dimension_medians": 0.0642
+          },
+          "AutoOptLib": {
+            "mean_of_dimension_medians": -4.4,
+            "standard_deviation_of_dimension_medians": 0.0666
+          }
+        }
+      },
+      {
+        "function_id": 19,
+        "scores": {
+          "GA": {
+            "mean_of_dimension_medians": 0.243,
+            "standard_deviation_of_dimension_medians": 0.0761
+          },
+          "ILS": {
+            "mean_of_dimension_medians": 0.0976,
+            "standard_deviation_of_dimension_medians": 0.0175
+          },
+          "SA": {
+            "mean_of_dimension_medians": 0.315,
+            "standard_deviation_of_dimension_medians": 0.0527
+          },
+          "Sparkle": {
+            "mean_of_dimension_medians": 0.0239,
+            "standard_deviation_of_dimension_medians": 0.00347
+          },
+          "ParadisEO": {
+            "mean_of_dimension_medians": 0.0209,
+            "standard_deviation_of_dimension_medians": 0.0037
+          },
+          "Random Design": {
+            "mean_of_dimension_medians": 0.0239,
+            "standard_deviation_of_dimension_medians": 0.00347
+          },
+          "AutoOptLib": {
+            "mean_of_dimension_medians": 0.0193,
+            "standard_deviation_of_dimension_medians": 0.00128
+          }
+        }
+      },
+      {
+        "function_id": 20,
+        "scores": {
+          "GA": {
+            "mean_of_dimension_medians": 0.276,
+            "standard_deviation_of_dimension_medians": 0.0871
+          },
+          "ILS": {
+            "mean_of_dimension_medians": 0.122,
+            "standard_deviation_of_dimension_medians": 0.0074
+          },
+          "SA": {
+            "mean_of_dimension_medians": 0.353,
+            "standard_deviation_of_dimension_medians": 0.0503
+          },
+          "Sparkle": {
+            "mean_of_dimension_medians": 0.0,
+            "standard_deviation_of_dimension_medians": 0.0
+          },
+          "ParadisEO": {
+            "mean_of_dimension_medians": 0.0,
+            "standard_deviation_of_dimension_medians": 0.0
+          },
+          "Random Design": {
+            "mean_of_dimension_medians": 0.0,
+            "standard_deviation_of_dimension_medians": 0.0
+          },
+          "AutoOptLib": {
+            "mean_of_dimension_medians": 0.0,
+            "standard_deviation_of_dimension_medians": 0.0
+          }
+        }
+      },
+      {
+        "function_id": 21,
+        "scores": {
+          "GA": {
+            "mean_of_dimension_medians": 0.279,
+            "standard_deviation_of_dimension_medians": 0.0854
+          },
+          "ILS": {
+            "mean_of_dimension_medians": 0.0675,
+            "standard_deviation_of_dimension_medians": 0.0584
+          },
+          "SA": {
+            "mean_of_dimension_medians": 0.355,
+            "standard_deviation_of_dimension_medians": 0.0568
+          },
+          "Sparkle": {
+            "mean_of_dimension_medians": 0.0,
+            "standard_deviation_of_dimension_medians": 0.0
+          },
+          "ParadisEO": {
+            "mean_of_dimension_medians": 0.0,
+            "standard_deviation_of_dimension_medians": 0.0
+          },
+          "Random Design": {
+            "mean_of_dimension_medians": 0.0,
+            "standard_deviation_of_dimension_medians": 0.0
+          },
+          "AutoOptLib": {
+            "mean_of_dimension_medians": 0.0,
+            "standard_deviation_of_dimension_medians": 0.0
+          }
+        }
+      },
+      {
+        "function_id": 22,
+        "scores": {
+          "GA": {
+            "mean_of_dimension_medians": 28.2,
+            "standard_deviation_of_dimension_medians": 35.7
+          },
+          "ILS": {
+            "mean_of_dimension_medians": 0.0705,
+            "standard_deviation_of_dimension_medians": 0.03
+          },
+          "SA": {
+            "mean_of_dimension_medians": 0.298,
+            "standard_deviation_of_dimension_medians": 0.0552
+          },
+          "Sparkle": {
+            "mean_of_dimension_medians": 0.122,
+            "standard_deviation_of_dimension_medians": 0.00289
+          },
+          "ParadisEO": {
+            "mean_of_dimension_medians": 0.112,
+            "standard_deviation_of_dimension_medians": 0.0275
+          },
+          "Random Design": {
+            "mean_of_dimension_medians": 0.0764,
+            "standard_deviation_of_dimension_medians": 0.032
+          },
+          "AutoOptLib": {
+            "mean_of_dimension_medians": 0.0931,
+            "standard_deviation_of_dimension_medians": 0.0154
+          }
+        }
+      },
+      {
+        "function_id": 23,
+        "scores": {
+          "GA": {
+            "mean_of_dimension_medians": 105.0,
+            "standard_deviation_of_dimension_medians": 122.0
+          },
+          "ILS": {
+            "mean_of_dimension_medians": 0.0389,
+            "standard_deviation_of_dimension_medians": 0.0347
+          },
+          "SA": {
+            "mean_of_dimension_medians": 0.106,
+            "standard_deviation_of_dimension_medians": 0.0419
+          },
+          "Sparkle": {
+            "mean_of_dimension_medians": 0.0722,
+            "standard_deviation_of_dimension_medians": 0.0255
+          },
+          "ParadisEO": {
+            "mean_of_dimension_medians": 0.0722,
+            "standard_deviation_of_dimension_medians": 0.0255
+          },
+          "Random Design": {
+            "mean_of_dimension_medians": 0.0722,
+            "standard_deviation_of_dimension_medians": 0.0255
+          },
+          "AutoOptLib": {
+            "mean_of_dimension_medians": 0.0722,
+            "standard_deviation_of_dimension_medians": 0.0255
+          }
+        }
+      }
+    ],
+    "first_or_tied": {
+      "GA": 1,
+      "ILS": 10,
+      "SA": 0,
+      "Sparkle": 12,
+      "ParadisEO": 12,
+      "Random Design": 13,
+      "AutoOptLib": 19
+    },
+    "holm_adjusted_wilcoxon_vs_autooptlib": {
+      "GA": "autooptlib_better",
+      "ILS": "autooptlib_better",
+      "SA": "autooptlib_better",
+      "Sparkle": "autooptlib_better",
+      "ParadisEO": "autooptlib_better",
+      "Random Design": "no_significant_difference",
+      "AutoOptLib": null
+    }
+  }
+}

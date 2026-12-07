@@ -1,0 +1,159 @@
+{
+  "selection": "One validation-selected algorithm per design seed",
+  "designs": [
+    {
+      "design_seed": 20261129,
+      "validation_loss": 0.02917092651335926,
+      "algorithm": {
+        "schema": "autooptlib.algorithm",
+        "schema_version": 2,
+        "execution_semantics": "stream_graph_v2",
+        "configuration": {
+          "boundary_handling": "clip",
+          "crossover_rate": 1.0,
+          "mutation_rate": 1.0,
+          "offspring_size": 1,
+          "population_size": 37
+        },
+        "pathways": [
+          {
+            "archive": [
+              "archive_best"
+            ],
+            "choose": "choose_elite_fraction",
+            "choose_parameter": [
+              0.01599416448215726
+            ],
+            "search": [
+              {
+                "choose": "choose_elite_fraction",
+                "choose_parameter": [
+                  0.01599416448215726
+                ],
+                "primary": "search_reset_n",
+                "primary_parameter": [
+                  1.0
+                ],
+                "secondary": null,
+                "secondary_parameter": null,
+                "termination": [
+                  0.05,
+                  10.0
+                ]
+              }
+            ],
+            "update": "update_round_robin",
+            "update_parameter": null
+          },
+          {
+            "archive": [
+              "archive_best"
+            ],
+            "choose": "choose_roulette_wheel",
+            "choose_parameter": null,
+            "search": [
+              {
+                "choose": "choose_roulette_wheel",
+                "choose_parameter": null,
+                "primary": "search_reset_n",
+                "primary_parameter": [
+                  1.0
+                ],
+                "secondary": null,
+                "secondary_parameter": null,
+                "termination": [
+                  0.05,
+                  10.0
+                ]
+              }
+            ],
+            "update": "update_ssga_worst",
+            "update_parameter": null
+          }
+        ]
+      }
+    },
+    {
+      "design_seed": 20261130,
+      "validation_loss": 0.02923481203333116,
+      "algorithm": {
+        "schema": "autooptlib.algorithm",
+        "schema_version": 2,
+        "execution_semantics": "stream_graph_v2",
+        "configuration": {
+          "boundary_handling": "clip",
+          "crossover_rate": 1.0,
+          "mutation_rate": 1.0,
+          "offspring_size": 3,
+          "population_size": 14
+        },
+        "pathways": [
+          {
+            "archive": [
+              "archive_best"
+            ],
+            "choose": "choose_nich",
+            "choose_parameter": null,
+            "search": [
+              {
+                "choose": "choose_nich",
+                "choose_parameter": null,
+                "primary": "search_reset_one",
+                "primary_parameter": null,
+                "secondary": null,
+                "secondary_parameter": null,
+                "termination": [
+                  0.05,
+                  10.0
+                ]
+              }
+            ],
+            "update": "update_round_robin",
+            "update_parameter": null
+          }
+        ]
+      }
+    },
+    {
+      "design_seed": 20261201,
+      "validation_loss": 0.029283961706820683,
+      "algorithm": {
+        "schema": "autooptlib.algorithm",
+        "schema_version": 2,
+        "execution_semantics": "stream_graph_v2",
+        "configuration": {
+          "boundary_handling": "clip",
+          "crossover_rate": 1.0,
+          "mutation_rate": 1.0,
+          "offspring_size": 7,
+          "population_size": 29
+        },
+        "pathways": [
+          {
+            "archive": [
+              "archive_best"
+            ],
+            "choose": null,
+            "choose_parameter": null,
+            "search": [
+              {
+                "choose": null,
+                "choose_parameter": null,
+                "primary": "search_reset_one",
+                "primary_parameter": null,
+                "secondary": null,
+                "secondary_parameter": null,
+                "termination": [
+                  0.05,
+                  10.0
+                ]
+              }
+            ],
+            "update": "update_greedy",
+            "update_parameter": null
+          }
+        ]
+      }
+    }
+  ]
+}
